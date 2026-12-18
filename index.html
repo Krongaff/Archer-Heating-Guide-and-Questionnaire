@@ -377,6 +377,36 @@
   }
   .cupboard-legend span { display: inline-flex; align-items: center; gap: 6px; }
   .leg-dot { width: 12px; height: 4px; border-radius: 2px; display: inline-block; }
+  @media (max-width: 700px) {
+  /* Keep the annotated SVG matched to the image only */
+  .cupboard-stage svg.anno-svg {
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: auto;
+    height: auto;
+    aspect-ratio: 1000 / 750;
+  }
+
+  /* Let the explanation card sit below the photo instead of over it */
+  .clutter-cover {
+    position: static;
+    height: auto;
+    background: none;
+    padding: 10px 0 0 0;
+  }
+
+  .clutter-cover .cover-card {
+    background: rgba(17, 24, 39, 0.98);
+    font-size: 13px;
+    line-height: 1.45;
+  }
+
+  /* Slightly smaller banner on phones */
+  .cupboard-banner {
+    font-size: 18px;
+  }
+}
 </style>
 </head>
 <body>
