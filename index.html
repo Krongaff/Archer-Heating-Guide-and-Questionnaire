@@ -639,87 +639,88 @@
     </div>
 <figure class="cupboard-figure">
   <div class="cupboard-stage">
-    <img src="images/airing-cupboard.jpg" alt="Airing cupboard pipework showing cold cistern side on the left, hot water tank side on the right, isolation valves and the wax thermostatic diverter valve in the centre">
+    <img src="images/airing-cupboard.jpg" alt="Airing cupboard pipework showing a Danfoss three-port thermostatic mixing valve (KOVM/VMV body with RAVI head) on the return side of an indirect hot water cylinder">
 
-    <!-- SVG overlay: 0-1000 x 0-750 mapped onto the photo -->
     <svg class="anno-svg" viewBox="0 0 1000 750" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
       <defs>
-        <marker id="arrowRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-          <path d="M 0 1 L 10 5 L 0 9 z" fill="#ef4444"/>
+        <marker id="arrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M0 1 L10 5 L0 9 Z" fill="#ef4444"/>
         </marker>
-        <marker id="arrowPurple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-          <path d="M 0 1 L 10 5 L 0 9 z" fill="#a855f7"/>
+        <marker id="arrPurple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M0 1 L10 5 L0 9 Z" fill="#a855f7"/>
+        </marker>
+        <marker id="arrAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M0 1 L10 5 L0 9 Z" fill="#f59e0b"/>
         </marker>
       </defs>
 
-      <!-- Primary FLOW entering top-left through top gate valve -->
-      <path class="flow-red" d="M 60,120 L 220,120 L 485,122 L 485,235" marker-end="url(#arrowRed)"/>
+      <!-- 1. PRIMARY FLOW: up right vertical, through top gate valve, right to coil supply -->
+      <path class="flow-red" d="M 155,725 L 155,108 L 470,108 L 820,108 C 840,108 848,122 848,145 L 848,175 L 812,205" marker-end="url(#arrRed)"/>
 
-      <!-- FLOW continuing through diverter and down/around the heating coil path -->
-      <path class="flow-red" d="M 485,305 L 485,470 C 485,525 450,535 380,535 L 240,535 L 210,515" marker-end="url(#arrowRed)"/>
+      <!-- 2. BYPASS BRANCH: tee drops to B (opens only when tank reaches setpoint) -->
+      <path class="flow-bypass" d="M 478,108 L 478,195" marker-end="url(#arrAmber)"/>
 
-      <!-- RETURN leaving bottom-left valve and rising back up left-hand return pipe -->
-      <path class="flow-purple" d="M 165,505 L 125,505 L 125,120 L 160,120" marker-end="url(#arrowPurple)"/>
+      <!-- 3. COIL RETURN: from cylinder lower return up/left into port A -->
+      <path class="flow-purple" d="M 715,395 L 715,255 L 522,255" marker-end="url(#arrPurple)"/>
 
-      <!-- BYPASS path (amber): when tank is already hot enough, diverter sends flow back to return -->
-      <path class="flow-bypass" d="M 530,255 L 730,255 C 795,255 815,280 815,350 L 815,495" />
+      <!-- 4. COMMON RETURN: from AB bottom port, down, left through bottom gate valve, to left vertical return -->
+      <path class="flow-purple" d="M 478,305 L 478,400 C 478,428 452,438 410,438 L 225,438 L 118,438 L 118,725" marker-end="url(#arrPurple)"/>
 
-      <!-- Stylized ghost tank/coil on the right-lower area -->
-      <rect x="650" y="330" width="190" height="170" rx="14" fill="rgba(30, 27, 75, 0.55)" stroke="#a855f7" stroke-width="4" stroke-dasharray="8 6"/>
-      <path d="M 675,360 C 735,360 735,400 675,400 C 735,400 735,440 675,440 C 735,440 735,475 675,475"
-            fill="none" stroke="#f472b6" stroke-width="5" stroke-linecap="round"/>
-      <text x="745" y="410" text-anchor="middle" class="anno-tag" font-size="20">COIL</text>
-      <text x="745" y="432" text-anchor="middle" class="anno-sub" font-size="15">inside hot tank</text>
+      <!-- Internal selector paths: A -> AB and B -> AB -->
+      <path d="M 505,255 L 478,255 L 478,298" fill="none" stroke="#f472b6" stroke-width="4" stroke-dasharray="5 5"/>
+      <path d="M 478,205 L 478,298" fill="none" stroke="#f59e0b" stroke-width="4" stroke-dasharray="5 5"/>
 
-      <!-- Highlight ring: wax thermostatic diverter head (grey cap pointing left) -->
-      <ellipse class="anno-ring" cx="445" cy="255" rx="95" ry="52"/>
-      <line x1="350" y1="210" x2="235" y2="170" stroke="#f59e0b" stroke-width="3"/>
-      <text x="40" y="158" class="anno-tag">1. Thermostatic diverter</text>
-      <text x="40" y="180" class="anno-sub">wax head senses tank temperature</text>
+      <!-- Valve body + wax head highlight -->
+      <rect x="438" y="195" width="82" height="118" rx="10" fill="rgba(4,7,6,0.35)" stroke="#f59e0b" stroke-width="4"/>
+      <ellipse cx="400" cy="255" rx="38" ry="28" fill="none" stroke="#f59e0b" stroke-width="4"/>
 
-      <!-- Highlight ring: top isolation gate valve -->
-      <circle class="anno-ring-green" cx="255" cy="118" r="42"/>
-      <line x1="255" y1="76" x2="330" y2="42" stroke="#38bdf8" stroke-width="3"/>
-      <text x="338" y="40" class="anno-tag" font-size="20">2. Isolation valve</text>
+      <!-- Gate valve rings -->
+      <circle cx="245" cy="108" r="17" fill="none" stroke="#38bdf8" stroke-width="3"/>
+      <circle cx="212" cy="438" r="17" fill="none" stroke="#38bdf8" stroke-width="3"/>
 
-      <!-- Highlight ring: bottom valve -->
-      <circle class="anno-ring-green" cx="170" cy="505" r="40"/>
-      <line x1="125" y1="465" x2="70" y2="415" stroke="#38bdf8" stroke-width="3"/>
-      <text x="30" y="405" class="anno-tag" font-size="20">3. Lower valve</text>
+      <!-- Labels -->
+      <text x="20" y="85" class="anno-sub">Boiler FLOW (right vertical)</text>
+      <text x="20" y="470" class="anno-sub" transform="rotate(-90 20 470)">Boiler RETURN (left vertical)</text>
 
-      <!-- Left / right zone labels -->
-      <text x="28" y="265" class="anno-tag" font-size="20">LEFT: CW / riser side</text>
-      <text x="680" y="70" class="anno-tag" font-size="20">RIGHT: hot tank side</text>
+      <text x="262" y="78" class="anno-sub">gate valve</text>
+      <text x="232" y="480" class="anno-sub">gate valve</text>
+
+      <text x="495" y="165" class="anno-sub" style="fill:#fde68a;">B: bypass in (from flow tee)</text>
+      <text x="535" y="242" class="anno-sub" style="fill:#d8b4fe;">A: coil return in</text>
+      <text x="505" y="340" class="anno-sub" style="fill:#d8b4fe;">AB: common out → return</text>
+
+      <text x="392" y="165" text-anchor="end" class="anno-tag" font-size="20">Danfoss RAVI head</text>
+      <text x="392" y="186" text-anchor="end" class="anno-sub">remote capillary → cylinder pocket</text>
+
+      <text x="710" y="415" class="anno-sub">from cylinder coil return</text>
+      <text x="840" y="90" text-anchor="end" class="anno-sub">to coil supply</text>
     </svg>
 
-    <!-- Cover the shelf clutter with a fade + warning card -->
+    <!-- Clutter fade + corrected explanation -->
     <div class="clutter-cover">
       <div class="cover-card">
-        <strong>Why your shower doesn’t last long with this setup:</strong>
-        your tank is the original ~50-litre (11-gallon) rectangular type, designed for a 65–70°C feed.
-        At today’s ~55°C feed, usable hot water is roughly <strong>28% lower</strong> — and a shower pump pulls it through faster.
-        The wax diverter is continuously variable, not a switch: at ~55°C it never reaches its ~60°C setpoint, so primary water keeps circulating through the coil.
+        <strong>Correct return-side mixing (Danfoss KOVM/VMV + RAVI):</strong>
+        flow tees to the coil supply and to <strong>B</strong>; coil return enters <strong>A</strong>;
+        A and B mix inside the valve and exit via <strong>AB</strong> to the return.
+        Cold tank: A open, B closed. As tank warms, wax head progressively closes A and opens B —
+        continuously variable, not a switch. At ~55°C feed it may never reach the ~60°C setpoint,
+        so flow stays through the coil continuously.
+        <br><br>
+        <strong>Warning:</strong> connecting boiler flow into <strong>AB</strong> reverses this body —
+        AB-in is the convention for a <em>flow-side diverting</em> valve, not this return-side mixer.
+        Check the cast arrow on the brass body.
       </div>
     </div>
   </div>
 
   <figcaption class="cupboard-legend">
-    <span><i class="leg-dot" style="background:#ef4444;"></i> Primary flow (heating)</span>
-    <span><i class="leg-dot" style="background:#a855f7;"></i> Return to plant</span>
-    <span><i class="leg-dot" style="background:#f59e0b;"></i> Bypass when tank reaches setpoint</span>
-    <span><i class="leg-dot" style="background:#f472b6;"></i> Cylinder coil (stylised)</span>
+    <span><i class="leg-dot" style="background:#ef4444;"></i> Primary flow (boiler → coil supply)</span>
+    <span><i class="leg-dot" style="background:#a855f7;"></i> Return (coil → A → AB → boiler return)</span>
+    <span><i class="leg-dot" style="background:#f59e0b;"></i> Bypass (Flow → B → AB → return, only when tank hot)</span>
+    <span><i class="leg-dot" style="background:#f472b6;"></i> Internal selector A/B → AB</span>
   </figcaption>
-</figure>
-    <div class="grid-2">
-      <div class="card">
-        <h3>The tank thermostat</h3>
-        <p>Usually a small dial or box on or near the hot water tank. A photo helps the plumber see what you have.</p>
-        <figure class="photo-slot">
-          <img src="images/tank-thermostat.jpg" alt="Example: hot water tank thermostat" onerror="this.parentElement.classList.add('missing')">
-          <div class="photo-fallback"><strong>Photo to add:</strong><br><code>images/tank-thermostat.jpg</code></div>
-          <figcaption>The thermostat or control on or near the tank.</figcaption>
-        </figure>
-      </div>
+</figure>   
+  </div>
 
       <div class="card">
         <h3>Yes, you can measure the temperature</h3>
