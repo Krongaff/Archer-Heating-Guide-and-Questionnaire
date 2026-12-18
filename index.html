@@ -664,10 +664,12 @@
   <path d="M 568.25,244.5 L 513.5,307" fill="none" stroke="#f472b6" stroke-width="4" stroke-dasharray="5 5"/>
   <path d="M 486,192.75 L 513.5,307" fill="none" stroke="#f59e0b" stroke-width="4" stroke-dasharray="5 5"/>
 
-  <!-- Valve body box — reduced opacity so the brass valve is visible -->
-  <rect x="460" y="170" width="140" height="160" rx="10" fill="rgba(4,7,6,0.12)" stroke="#f59e0b" stroke-width="4"/>
-  <ellipse cx="425" cy="255" rx="38" ry="28" fill="none" stroke="#f59e0b" stroke-width="4"/>
-
+ <!-- Valve body outline — tighter, subtle dashed box -->
+  <rect x="445" y="175" width="125" height="145" rx="8"
+        fill="rgba(4,7,6,0.06)" stroke="#f59e0b" stroke-width="2.5"
+        stroke-dasharray="6 4"/>
+ <!-- RAVI head ring -->
+  <ellipse cx="415" cy="252" rx="34" ry="24" fill="none" stroke="#f59e0b" stroke-width="3"/>
   <!-- Gate valve rings -->
   <circle cx="245" cy="108" r="17" fill="none" stroke="#38bdf8" stroke-width="3"/>
   <circle cx="212" cy="532" r="17" fill="none" stroke="#38bdf8" stroke-width="3"/>
@@ -683,8 +685,9 @@
   <text x="580" y="235" class="anno-sub" style="fill:#d8b4fe;">A: coil return in</text>
   <text x="530" y="335" class="anno-sub" style="fill:#d8b4fe;">AB: common out → return</text>
 
-  <text x="430" y="150" text-anchor="end" class="anno-tag" font-size="20">Danfoss RAVI head</text>
-  <text x="430" y="170" text-anchor="end" class="anno-sub">remote capillary → cylinder pocket</text>
+ <!-- RAVI labels — placed so they don't clip -->
+  <text x="445" y="160" text-anchor="end" class="anno-tag" font-size="18">Danfoss RAVI head</text>
+  <text x="445" y="180" text-anchor="end" class="anno-sub" style="font-size:15px;">capillary → tank pocket</text>
 
   <text x="780" y="540" class="anno-sub">from cylinder coil return</text>
   <text x="840" y="90" text-anchor="end" class="anno-sub">to coil supply</text>
