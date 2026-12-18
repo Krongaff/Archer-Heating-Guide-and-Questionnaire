@@ -654,8 +654,8 @@
         </marker>
       </defs>
 
-      <!-- 1. PRIMARY FLOW: up right vertical, through top gate valve, right to coil supply -->
-      <path class="flow-red" d="M 155,725 L 155,108 L 470,108 L 820,108 C 840,108 848,122 848,145 L 848,175 L 812,205" marker-end="url(#arrRed)"/>
+         <!-- 1. PRIMARY FLOW: comes DOWN from roofspace riser on the left, through top gate valve, right to coil supply -->
+      <path class="flow-red" d="M 155,0 L 155,108 L 470,108 L 820,108 C 840,108 848,122 848,145 L 848,175 L 812,205" marker-end="url(#arrRed)"/>
 
       <!-- 2. BYPASS BRANCH: tee drops to B (opens only when tank reaches setpoint) -->
       <path class="flow-bypass" d="M 478,108 L 478,195" marker-end="url(#arrAmber)"/>
@@ -663,8 +663,8 @@
       <!-- 3. COIL RETURN: from cylinder lower return up/left into port A -->
       <path class="flow-purple" d="M 715,395 L 715,255 L 522,255" marker-end="url(#arrPurple)"/>
 
-      <!-- 4. COMMON RETURN: from AB bottom port, down, left through bottom gate valve, to left vertical return -->
-      <path class="flow-purple" d="M 478,305 L 478,400 C 478,428 452,438 410,438 L 225,438 L 118,438 L 118,725" marker-end="url(#arrPurple)"/>
+      <!-- 4. COMMON RETURN: from AB bottom port, down, left through bottom gate valve, then UP the left riser to roofspace -->
+      <path class="flow-purple" d="M 478,305 L 478,400 C 478,428 452,438 410,438 L 225,438 L 118,438 L 118,0" marker-end="url(#arrPurple)"/>
 
       <!-- Internal selector paths: A -> AB and B -> AB -->
       <path d="M 505,255 L 478,255 L 478,298" fill="none" stroke="#f472b6" stroke-width="4" stroke-dasharray="5 5"/>
@@ -679,8 +679,8 @@
       <circle cx="212" cy="438" r="17" fill="none" stroke="#38bdf8" stroke-width="3"/>
 
       <!-- Labels -->
-      <text x="20" y="85" class="anno-sub">Boiler FLOW (right vertical)</text>
-      <text x="20" y="470" class="anno-sub" transform="rotate(-90 20 470)">Boiler RETURN (left vertical)</text>
+      <text x="20" y="30" class="anno-sub" style="fill:#fca5a5;">FLOW ↓ from roofspace riser</text>
+      <text x="20" y="52" class="anno-sub" style="fill:#d8b4fe;">RETURN ↑ to roofspace riser</text>
 
       <text x="262" y="78" class="anno-sub">gate valve</text>
       <text x="232" y="480" class="anno-sub">gate valve</text>
