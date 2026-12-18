@@ -285,6 +285,15 @@
     animation: photoFlow 2.2s linear infinite;
     opacity: 0.85;
   }
+    .flow-coil {
+    fill: none;
+    stroke: #ef4444;
+    stroke-width: 4.5;
+    stroke-linecap: round;
+    stroke-dasharray: 6 8;
+    animation: photoFlow 1.8s linear infinite;
+    filter: drop-shadow(0 0 2px #ef4444);
+  }
   .anno-tag {
     font-family: system-ui, -apple-system, sans-serif;
     font-size: 22px;
@@ -556,14 +565,14 @@
 <p class="small">Don’t bleed a hot system or a radiator that is hot all over.</p>
 
 </div>
-
+</div> 
     <div class="alert alert-amber">
       <strong>“Adjustment valve” is a loose term.</strong> In most flats it means the <strong>lockshield</strong> (the balancing valve). On older systems it can mean the <strong>manual wheel valve</strong>. If you’re not sure, photograph both ends of the radiator and choose “Unknown” in the report.
     </div>
 
     <div class="note-box">
       <strong>Photo checklist.</strong> Save these in an <code>images</code> folder next to this page; they’ll appear automatically:
-      <code>radiator-overall.png</code>, <code>radiator-manual-wheel.jpg</code>, <code>radiator-trv.jpg</code>, <code>radiator-lockshield.jpg</code>, <code>radiator-bleed-valve.jpg</code>, <code>tank-thermostat.jpg</code>.
+      <code>radiator-overall.png</code>, <code>radiator-manual-wheel.png</code>, <code>radiator-trv.jpg</code>, <code>radiator-lockshield.jpg</code>, <code>radiator-bleed-valve.jpg</code>, <code>tank-thermostat.jpg</code>.
       <br>Name photos clearly, e.g. <code>Flat72_Living_TRV.jpg</code>. Avoid including people, documents, or valuables.
     </div>
   </section>
@@ -630,7 +639,7 @@
       <ul>
         <li>Original Elson-style tanks are rectangular, about 11 gallons (50 litres), with a small cistern on top.</li>
         <li>They were designed for a 65–70°C primary feed; the communal feed is now around 55°C.</li>
-        <li>So the tank can’t reach 60°C, and usable hot water is roughly halved.</li>
+        <li>So the tank can’t reach 60°C, and usable hot water is roughly 28% less</li>
         <li>The wax diverter valve may never trip, so primary water can circulate continuously.</li>
         <li>There is no thermostatic blending valve, so hot taps can deliver at stored temperature — take care with children and vulnerable adults.</li>
       </ul>
@@ -734,18 +743,17 @@
     <span><i class="leg-dot" style="background:#f59e0b;"></i> Bypass (Flow → B → AB → return, only when tank hot)</span>
     <span><i class="leg-dot" style="background:#f472b6;"></i> Internal selector A/B → AB</span>
   </figcaption>
-</figure>   
+</figure>
+
+<div class="grid-2" style="margin-top:14px;">
+  <div class="card">
+    <h3>Yes, you can measure the temperature</h3>
+    <p>It’s useful — and easy. Run the hot tap for about a minute to clear the dead leg, fill a heatproof jug or mug (1–2 litres), and read a thermometer. Note the reading in the report.</p>
+    <p class="small">Water can be very hot. Use a container with a handle, keep children clear, and don’t use glass.</p>
+    <p class="small">Do this at the bath, basin and kitchen hot taps. The readings tell us whether the tank is getting hot enough.</p>
   </div>
-
-      <div class="card">
-        <h3>Yes, you can measure the temperature</h3>
-        <p>It’s useful — and easy. Run the hot tap for about a minute to clear the dead leg, fill a heatproof jug or mug (1–2 litres), and read a thermometer. Note the reading in the report.</p>
-        <p class="small">Water can be very hot. Use a container with a handle, keep children clear, and don’t use glass.</p>
-        <p class="small">Do this at the bath, basin and kitchen hot taps. The readings tell us whether the tank is getting hot enough.</p>
-      </div>
-    </div>
-  </section>
-
+</div>
+</section>
   <!-- ===================== SURVEY FORM ===================== -->
   <section id="survey">
     <h2>4. Your report — fill in what you can</h2>
