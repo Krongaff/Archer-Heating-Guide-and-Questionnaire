@@ -1,0 +1,1520 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Radiators and Hot Water — A Practical Guide for Archer House Residents — and a Form You Can Fill In</title>
+<style>
+  :root {
+    --bg: #0b0f17;
+    --card: #111827;
+    --card2: #0f172a;
+    --line: #1f2937;
+    --line2: #334155;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+    --dim: #64748b;
+    --blue: #38bdf8;
+    --green: #10b981;
+    --amber: #f59e0b;
+    --red: #ef4444;
+  }
+  .cupboard-banner {
+    display: block;
+    width: auto;
+    margin: 14px 0;
+    padding: 12px 14px;
+    background: #0d131f;
+    border: 1px solid #1e293b;
+    border-left: 4px solid var(--blue);
+    border-radius: 8px;
+    font-size: 22px;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: 0.3px;
+    text-align: center;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.55;
+    padding: 18px 14px 60px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .wrap { max-width: 1120px; width: 100%; }
+
+  .top { margin-bottom: 16px; }
+
+  h1 { font-size: 21px; line-height: 1.25; color: #fff; letter-spacing: -0.2px; }
+  .sub { font-size: 13px; color: var(--muted); margin-top: 4px; max-width: 780px; }
+
+  .btn, button {
+    padding: 8px 13px;
+    border: 1px solid var(--line2);
+    border-radius: 8px;
+    background: #1e293b;
+    color: var(--text);
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 12.5px;
+    font-family: inherit;
+    text-decoration: none;
+    display: inline-block;
+    transition: 0.15s;
+  }
+  .btn:hover, button:hover { background: #334155; border-color: #475569; }
+
+  .btn-primary { background: #065f46; border-color: var(--green); color: #ecfdf5; }
+  .btn-primary:hover { background: #047857; }
+  .btn-warn { background: #7f1d1d; border-color: var(--red); color: #fee2e2; }
+  .btn-warn:hover { background: #991b1b; }
+  .btn-small { padding: 6px 10px; font-size: 11.5px; }
+  .btn-danger { background: #450a0a; border-color: #7f1d1d; color: #fecaca; }
+  .btn-danger:hover { background: #7f1d1d; }
+
+  .alert {
+    border-radius: 10px;
+    padding: 12px 15px;
+    margin: 14px 0;
+    font-size: 13px;
+    line-height: 1.55;
+  }
+  .alert-info { background: #0f172a; border: 1px solid #1e293b; border-left: 4px solid var(--blue); color: #cbd5e1; }
+  .alert-warn { background: #7f1d1d22; border: 1px solid #7f1d1d; border-left: 4px solid var(--red); color: #fca5a5; }
+  .alert-amber { background: #78350f22; border: 1px solid #78350f; border-left: 4px solid var(--amber); color: #fde68a; }
+  .alert strong { color: #fff; }
+  .alert ul { margin: 8px 0 0 18px; }
+  .alert li { margin-bottom: 4px; }
+
+  section {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 18px 20px;
+    margin-bottom: 18px;
+  }
+  section h2 { font-size: 17px; color: #fff; margin-bottom: 6px; }
+  section h3 { font-size: 14px; color: #fff; margin-bottom: 6px; }
+  .lead { font-size: 13px; color: var(--muted); margin-bottom: 14px; }
+
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+
+  .card {
+    background: var(--card2);
+    border: 1px solid #1e293b;
+    border-radius: 10px;
+    padding: 14px 15px;
+    border-left: 4px solid var(--blue);
+  }
+  .card.green { border-left-color: var(--green); }
+  .card.amber { border-left-color: var(--amber); }
+  .card.red { border-left-color: var(--red); }
+  .card p { font-size: 13px; color: #cbd5e1; }
+  .card .small { font-size: 12px; color: var(--muted); margin-top: 6px; }
+  .card ul { margin: 8px 0 0 18px; font-size: 13px; color: #cbd5e1; }
+  .card li { margin-bottom: 4px; }
+
+  .tag {
+    display: inline-block;
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 20px;
+    letter-spacing: 0.3px;
+    margin-bottom: 6px;
+  }
+  .tag-green { background: #065f46; color: #6ee7b7; }
+  .tag-amber { background: #92400e; color: #fde68a; }
+  .tag-red { background: #7f1d1d; color: #fca5a5; }
+  .tag-blue { background: #1e3a5f; color: #7dd3fc; }
+
+  .diagram-card svg { width: 100%; height: auto; display: block; margin: 8px 0; background: #0a0f17; border-radius: 8px; }
+  .diagram-caption { font-size: 12px; color: var(--muted); }
+
+  .valve-icon { width: 70px; height: 56px; display: block; margin-bottom: 8px; }
+
+  /* photo slots */
+   /* photo slots */
+  .photo-slot {
+    margin: 8px 0;
+    background: #0a0f17;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid #1e293b;
+  }
+  .photo-slot img { width: 100%; height: auto; display: block; }
+  .photo-slot .photo-fallback {
+    display: none;
+    padding: 16px 12px;
+    font-size: 11.5px;
+    color: var(--muted);
+    text-align: center;
+    line-height: 1.5;
+  }
+  .photo-slot.missing img { display: none; }
+  .photo-slot.missing .photo-fallback { display: block; }
+  .photo-slot figcaption { padding: 7px 10px; font-size: 11.5px; color: var(--muted); background: #0d131f; }
+
+  .note-box {
+    background: #0f172a;
+    border: 1px solid #1e293b;
+    border-left: 4px solid var(--blue);
+    border-radius: 8px;
+    padding: 12px 14px;
+    font-size: 13px;
+    color: #cbd5e1;
+    margin-top: 12px;
+  }
+  .note-box code { color: #fde68a; font-size: 12px; }
+
+  fieldset {
+    border: 1px solid #1e293b;
+    border-radius: 10px;
+    padding: 14px 15px;
+    margin-bottom: 14px;
+    background: #0d131f;
+  }
+  legend { font-size: 13px; font-weight: 700; color: var(--blue); padding: 0 6px; }
+
+  .field { margin-bottom: 10px; }
+  .field label { display: block; font-size: 11.5px; color: var(--muted); font-weight: 600; margin-bottom: 4px; letter-spacing: 0.2px; }
+
+  input[type="text"], input[type="email"], input[type="date"], select, textarea {
+    width: 100%;
+    padding: 8px 10px;
+    border-radius: 7px;
+    border: 1px solid var(--line2);
+    background: #0b1220;
+    color: #fff;
+    font-size: 13px;
+    font-family: inherit;
+  }
+  input:focus, select:focus, textarea:focus { outline: 1px solid var(--blue); border-color: var(--blue); }
+  textarea { resize: vertical; min-height: 80px; }
+
+  .rad-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 10px;
+    align-items: end;
+    background: #0b1220;
+    border: 1px solid #1e293b;
+    border-radius: 10px;
+    padding: 12px;
+    margin-bottom: 10px;
+  }
+  .rad-row .field { margin-bottom: 0; }
+  .rad-row .btn { width: 100%; }
+
+  .checkbox-row {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    padding: 8px 0;
+    border-bottom: 1px solid #16202e;
+    font-size: 13px;
+    color: #cbd5e1;
+  }
+  .checkbox-row:last-child { border-bottom: none; }
+  .checkbox-row input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--green); flex-shrink: 0; margin-top: 2px; }
+
+  .actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; }
+
+  #summaryBox { min-height: 220px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; line-height: 1.5; }
+
+  .hint { font-size: 12px; color: var(--dim); margin-top: 6px; }
+  .status { font-size: 12.5px; color: #6ee7b7; min-height: 20px; margin-top: 8px; }
+
+  @media print {
+    body { background: #fff; color: #000; padding: 0; }
+    .top, .actions, .btn, button, .status { display: none !important; }
+    section, .card, fieldset { background: #fff; border-color: #999; color: #000; }
+    h1, h2, h3, legend { color: #000; }
+    .lead, .sub, .hint, .small, .diagram-caption { color: #333; }
+    input, select, textarea { border: 1px solid #999; background: #fff; color: #000; }
+    .alert { border-color: #999; color: #000; background: #fff; }
+  }
+
+  /* Annotated airing cupboard photo */
+  .cupboard-figure {
+    position: relative;
+    margin: 16px 0 18px;
+    border: 1px solid #1e293b;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #0a0f17;
+  }
+  .cupboard-stage {
+    position: relative;
+    width: 100%;
+  }
+  .cupboard-stage img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .cupboard-stage svg.anno-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+  @keyframes photoFlow {
+    from { stroke-dashoffset: 36; }
+    to   { stroke-dashoffset: 0; }
+  }
+  .flow-red {
+    fill: none;
+    stroke: #ef4444;
+    stroke-width: 7;
+    stroke-linecap: round;
+    stroke-dasharray: 14 10;
+    animation: photoFlow 1.2s linear infinite;
+    filter: drop-shadow(0 0 4px #ef4444);
+  }
+   .flow-purple {
+    fill: none;
+    stroke: #7e22ce;
+    stroke-width: 8;
+    stroke-linecap: round;
+    stroke-dasharray: 14 10;
+    animation: photoFlow 1.6s linear infinite;
+    filter: drop-shadow(0 0 3px #4c1d95);
+  }
+  .flow- {
+    fill: none;
+    stroke: #f59e0b;
+    stroke-width: 6;
+    stroke-linecap: round;
+    stroke-dasharray: 10 10;
+    animation: photoFlow 2.2s linear infinite;
+    opacity: 0.85;
+  }
+     .flow-coil {
+    fill: none;
+    stroke: #b91c1c;
+    stroke-width: 4.5;
+    stroke-linecap: round;
+    stroke-dasharray: 6 8;
+    animation: photoFlow 1.8s linear infinite;
+    filter: drop-shadow(0 0 2px #7f1d1d);
+  }
+  .anno-tag {
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    fill: #f8fafc;
+    paint-order: stroke;
+    stroke: #040706;
+    stroke-width: 6px;
+    stroke-linejoin: round;
+  }
+  .anno-sub {
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 17px;
+    fill: #cbd5e1;
+    paint-order: stroke;
+    stroke: #040706;
+    stroke-width: 5px;
+    stroke-linejoin: round;
+  }
+  .anno-ring {
+    fill: rgba(4, 7, 6, 0.75);
+    stroke: #f59e0b;
+    stroke-width: 5;
+  }
+  .anno-ring-green {
+    fill: rgba(4, 7, 6, 0.75);
+    stroke: #38bdf8;
+    stroke-width: 5;
+  }
+   .clutter-cover {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 26%;
+    background: linear-gradient(to bottom,
+      rgba(11, 15, 23, 0) 0%,
+      rgba(11, 15, 23, 0.97) 18%,
+      rgba(11, 15, 23, 1) 100%);
+    display: flex;
+    align-items: flex-end;
+    padding: 16px 20px;
+    box-sizing: border-box;
+  }
+  .clutter-cover .cover-card {
+    width: 100%;
+    background: rgba(17, 24, 39, 0.92);
+    border: 1px solid #334155;
+    border-left: 4px solid #ef4444;
+    border-radius: 8px;
+    padding: 11px 14px;
+    font-size: 13px;
+    line-height: 1.45;
+    color: #e2e8f0;
+  }
+  .clutter-cover .cover-card strong { color: #fde68a; }
+  .cupboard-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    padding: 10px 14px;
+    background: #0d131f;
+    border-top: 1px solid #1e293b;
+    font-size: 12px;
+    color: #94a3b8;
+  }
+  .cupboard-legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .leg-dot { width: 12px; height: 4px; border-radius: 2px; display: inline-block; }
+  @media (max-width: 700px) {
+  /* Keep the annotated SVG matched to the image only */
+  .cupboard-stage svg.anno-svg {
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: auto;
+    height: auto;
+    aspect-ratio: 1000 / 750;
+  }
+
+  /* Let the explanation card sit below the photo instead of over it */
+  .clutter-cover {
+    position: static;
+    height: auto;
+    background: none;
+    padding: 10px 0 0 0;
+  }
+
+  .clutter-cover .cover-card {
+    background: rgba(17, 24, 39, 0.98);
+    font-size: 13px;
+    line-height: 1.45;
+  }
+
+  /* Slightly smaller banner on phones */
+  .cupboard-banner {
+    font-size: 18px;
+  }
+}
+
+@media screen {
+  :root{
+    --parlour-bg:#080c0a;
+    --parlour-line:#232a25;
+    --parlour-ink:#f4eee0;
+    --parlour-dim:#bdb6a6;
+    --brass:#c9a24a;
+
+    /* Muted pine / black / wine tartan tile (136px, thread 4px) */
+    --tartan: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='136' height='136' viewBox='0 0 136 136'><defs><pattern id='p' width='136' height='136' patternUnits='userSpaceOnUse'><rect width='48' height='136' fill='rgb(30,58,47)'/><rect x='48' width='8' height='136' fill='rgb(13,16,15)'/><rect x='56' width='8' height='136' fill='rgb(30,58,47)'/><rect x='64' width='8' height='136' fill='rgb(109,27,36)'/><rect x='72' width='8' height='136' fill='rgb(30,58,47)'/><rect x='80' width='8' height='136' fill='rgb(13,16,15)'/><rect x='88' width='48' height='136' fill='rgb(30,58,47)'/><g fill-opacity='.5'><rect width='136' height='48' fill='rgb(30,58,47)'/><rect y='48' width='136' height='8' fill='rgb(13,16,15)'/><rect y='56' width='136' height='8' fill='rgb(30,58,47)'/><rect y='64' width='136' height='8' fill='rgb(109,27,36)'/><rect y='72' width='136' height='8' fill='rgb(30,58,47)'/><rect y='80' width='136' height='8' fill='rgb(13,16,15)'/><rect y='88' width='136' height='48' fill='rgb(30,58,47)'/></g><path d='M0 0L136 136M-68 68L68 204M68 -68L204 68' stroke='rgb(0,0,0)' stroke-opacity='.12' stroke-width='1'/></pattern></defs><rect width='100%' height='100%' fill='url(%23p)'/></svg>");
+  }
+
+  body{
+    background-color: var(--parlour-bg);
+    background-image:
+      radial-gradient(1100px 520px at 50% -8%, rgba(201,162,74,.09), transparent 62%),
+      var(--tartan);
+    background-size: auto, 136px 136px;
+    color: var(--parlour-ink);
+  }
+
+  .wrap{ max-width: 1080px; }
+
+  /* ---- tartan masthead ---- */
+  .top{
+    position: relative;
+    padding: 30px 28px 24px;
+    margin: 6px 0 22px;
+    border: 1px solid var(--parlour-line);
+    border-radius: 16px;
+    background-image:
+      linear-gradient(180deg, rgba(6,10,8,.78), rgba(6,10,8,.90)),
+      var(--tartan);
+    background-size: auto, 136px 136px;
+    box-shadow: 0 22px 48px rgba(0,0,0,.5), inset 0 0 0 1px rgba(201,162,74,.10);
+    overflow: hidden;
+  }
+  .top::before{
+    content:"";
+    position:absolute; top:0; left:0; right:0; height:7px;
+    background-image: var(--tartan);
+    background-size: 68px 68px;
+    box-shadow: 0 1px 0 rgba(0,0,0,.6);
+  }
+  .top h1{
+    font-family: Georgia, 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', serif;
+    font-size: 27px; line-height: 1.24; font-weight: 700;
+    letter-spacing: .2px; color:#fbf5e6;
+    text-wrap: balance;
+  }
+  .top h1::before{
+    content: "ARCHER HOUSE · ST JOHN'S ESTATE · SW11";
+    display:block;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-size: 10.5px; font-weight: 700; letter-spacing: .24em;
+    color: var(--brass); margin-bottom: 10px;
+  }
+  .sub{
+    font-family: Georgia, serif;
+    font-size: 14.5px; color:#cdc6b6; max-width: 72ch;
+    margin-top: 8px;
+  }
+
+  /* ---- sections ---- */
+  section{
+    background: linear-gradient(180deg, #111713, #0c110e);
+    border: 1px solid var(--parlour-line);
+    box-shadow: 0 12px 30px rgba(0,0,0,.35);
+  }
+  section h2{
+    font-family: Georgia, serif;
+    font-size: 20px; letter-spacing:.2px; color:#faf3e3;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(201,162,74,.22);
+    margin-bottom: 12px;
+  }
+  section h3{ font-family: Georgia, serif; color:#f6eedc; }
+  .lead{ color: var(--parlour-dim); }
+
+  /* ---- cards (keep coloured left borders) ---- */
+  .card{
+    background: linear-gradient(180deg, #101612, #0d1210);
+    border-top-color: var(--parlour-line);
+    border-right-color: var(--parlour-line);
+    border-bottom-color: var(--parlour-line);
+  }
+  .card p{ color:#d8d2c2; }
+  .card .small{ color:#a9a392; }
+
+  /* ---- alerts ---- */
+  .alert-info{ background:#0e1411; border-color:#243029; border-left-color: var(--brass); color:#d8d2c2; }
+  .alert-warn{ background:#2a1214; border-color:#4a1f22; color:#f3c9c4; }
+  .alert-amber{ background:#241d10; border-color:#4a3a1a; color:#f0dfb3; }
+
+  /* ---- photographs as plates ---- */
+  .photo-slot, .cupboard-figure{
+    border: 1px solid var(--parlour-line);
+    border-radius: 12px;
+    box-shadow: 0 14px 30px rgba(0,0,0,.4);
+    background:#090d0b;
+  }
+  .photo-slot figcaption{
+    background:#0b100d; color:#b5ae9e;
+    font-family: Georgia, serif; font-style: italic;
+  }
+  .cupboard-legend{ background:#0b100d; color:#a9a392; }
+
+  .note-box{ background:#0e1411; border-color:#243029; border-left-color: var(--brass); color:#d8d2c2; }
+  .note-box code{ color:#e6c877; }
+
+  /* ---- form controls stay plain ---- */
+  input[type="text"], input[type="email"], input[type="date"], select, textarea{
+    background:#0a0f0c; border-color:#2b332d; color:#f3eee0;
+  }
+  .rad-row{ background:#0b100d; border-color:#232a25; }
+  fieldset{ background:#0b100d; border-color:#232a25; }
+  legend{ color:#e8cd8d; }
+  .field label{ color:#b5ae9e; }
+  .checkbox-row{ color:#d8d2c2; border-bottom-color:#1a211c; }
+
+  /* ---- buttons ---- */
+  .btn, button{ background:#141a16; border-color:#2b332d; color:#efe9db; }
+  .btn:hover, button:hover{ background:#1e2620; border-color:#3b463e; }
+  .btn-primary{ background:#1e4d38; border-color:#2f7a55; color:#f0fbf4; }
+  .btn-primary:hover{ background:#276249; }
+  .btn-warn{ background:#3a1417; border-color:#7a2a30; color:#f7d9d6; }
+  .btn-warn:hover{ background:#4a1a1e; }
+  .btn-danger{ background:#2a0e10; border-color:#5a1d21; color:#f3c9c4; }
+
+  /* ---- optional motto ---- */
+  .motto{
+    font-family: Georgia, serif; font-style: italic; text-align:center;
+    color: var(--brass); letter-spacing:.03em;
+    margin: 2px 0 20px; font-size: 14px;
+  }
+
+  /* ---- optional closing plaque ---- */
+  .plaque{
+    margin: 22px 0 6px; padding: 22px 24px; text-align:center;
+    border:1px solid var(--parlour-line); border-radius:14px;
+    background-image:
+      linear-gradient(180deg, rgba(6,10,8,.85), rgba(6,10,8,.92)),
+      var(--tartan);
+    background-size: auto, 136px 136px;
+  }
+  .plaque p{ margin:0; font-family: Georgia, serif; font-style: italic; color:#e7dcc2; }
+  .plaque small{ display:block; margin-top:8px; color:#9a937f; font-size:11.5px; letter-spacing:.08em; }
+
+  @media (max-width: 600px){
+    .top{ padding: 22px 16px 18px; }
+    .top h1{ font-size: 21px; }
+    .top h1::before{ font-size: 9.5px; letter-spacing:.18em; }
+  }
+}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="top">
+    <h1>Radiators and Hot Water — A Practical Guide for Archer House Residents — and a Form You Can Fill In</h1>
+  <div class="sub">See which valve is which on a radiator, work out if your radiators and hot water are functioning properly, and prepare a short report for the managing agent. Drafts stay on your device until you choose to send them.</div>
+  </div>
+
+  <p class="motto">A well-kept house is a quiet pleasure.</p>
+
+  <div class="alert alert-info">
+    <strong>How to</strong> use this page: <strong>Sections 1 &amp; 2 — BACKGROUND INFO on radiators:</strong> Room by room, are they working? Identify the valves and find out. <strong>Section 3 — BACKGROUND INFO on hot water:</strong> Do you still have these types of tanks? Maybe you have a shower pump or someone has installed a different setup in the past. <strong>Section 4 — YOUR SAY:</strong> Set your findings down as a record of your efforts today. Email it to yourself or, ideally, to the RMC address where everyone’s findings will be used to keep the system working properly. Problems like leaks should still be reported through the managing agent’s normal channel (<a href="[MANAGING_AGENT_URL]" style="color:var(--brass);">[Managing Agent Portal]</a> or <a href="mailto:[MANAGING_AGENT_EMAIL]" style="color:var(--brass);">[MANAGING_AGENT_EMAIL]</a>) — this page is a record, not a replacement.
+  </div>
+  <div class="alert alert-warn">
+    <strong>Radiators wisely expounded</strong> <em>(with deep respect &amp; apologies to the late, great Jean Redpath, whose voice could warm a winter room as well as any communal boiler)</em>:
+    <br><br><strong>1.</strong> Please don’t force valves that won’t budge (a forced valve becomes a replaced valve).
+    <br><strong>2.</strong> If there’s a leak, a smell of gas, or a vulnerable resident with no heat or hot water, call the managing agent (<a href="mailto:[MANAGING_AGENT_EMAIL]" style="color:inherit; text-decoration:underline;">[MANAGING_AGENT_EMAIL]</a>) or emergency line on <strong>[EMERGENCY_PHONE_NUMBER]</strong> now.
+  </div>
+  <!-- ===================== VALVE IDENTIFICATION ===================== -->
+  <section id="valves">
+    <h2>1. Which valve is which? (A field guide)</h2>
+    <p class="lead">A radiator normally has two valves — one at each end — plus a little bleed valve at the top. They do different jobs, and only one of them is really yours to twiddle. If you’re not sure, photograph both ends and pick “Unknown” in the report. Honest ignorance beats confident guessing.</p>
+
+<div class="grid-2">
+  <div class="card diagram-card">
+    <h3>Setup A — Manual wheel + lockshield (many flats)</h3>
+    <svg viewBox="0 0 720 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Radiator with lockshield on the left and manual wheel valve on the right">
+      <rect x="210" y="55" width="300" height="110" rx="10" fill="#1e293b" stroke="#475569" stroke-width="2"/>
+      <g stroke="#334155" stroke-width="2">
+        <line x1="240" y1="65" x2="240" y2="155"/>
+        <line x1="265" y1="65" x2="265" y2="155"/>
+        <line x1="290" y1="65" x2="290" y2="155"/>
+        <line x1="315" y1="65" x2="315" y2="155"/>
+        <line x1="340" y1="65" x2="340" y2="155"/>
+        <line x1="365" y1="65" x2="365" y2="155"/>
+        <line x1="390" y1="65" x2="390" y2="155"/>
+        <line x1="415" y1="65" x2="415" y2="155"/>
+        <line x1="440" y1="65" x2="440" y2="155"/>
+        <line x1="465" y1="65" x2="465" y2="155"/>
+        <line x1="490" y1="65" x2="490" y2="155"/>
+      </g>
+
+      <line x1="130" y1="175" x2="210" y2="175" stroke="#64748b" stroke-width="6"/>
+      <line x1="510" y1="175" x2="590" y2="175" stroke="#64748b" stroke-width="6"/>
+
+      <!-- Lockshield (left) -->
+      <rect x="150" y="158" width="38" height="34" rx="6" fill="#334155" stroke="#94a3b8" stroke-width="2"/>
+      <line x1="169" y1="158" x2="169" y2="146" stroke="#cbd5e1" stroke-width="3"/>
+      <line x1="160" y1="148" x2="118" y2="132" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4 3"/>
+      <text x="25" y="95" font-size="12" font-weight="700" fill="#fca5a5">Lockshield</text>
+      <text x="25" y="110" font-size="10.5" fill="#94a3b8">PLUMBER ONLY</text>
+      <text x="25" y="124" font-size="10" fill="#64748b">balancing valve — do not turn</text>
+
+      <!-- Manual wheel (right) -->
+      <rect x="514" y="153" width="46" height="44" rx="7" fill="#0f172a" stroke="#a855f7" stroke-width="2"/>
+      <circle cx="537" cy="175" r="17" fill="#1e293b" stroke="#a855f7" stroke-width="2"/>
+      <g stroke="#c4b5fd" stroke-width="2">
+        <line x1="537" y1="160" x2="537" y2="190"/>
+        <line x1="522" y1="175" x2="552" y2="175"/>
+        <line x1="526" y1="164" x2="548" y2="186"/>
+        <line x1="548" y1="164" x2="526" y2="186"/>
+      </g>
+      <line x1="556" y1="148" x2="586" y2="132" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4 3"/>
+      <text x="575" y="95" font-size="12" font-weight="700" fill="#d8b4fe">Manual wheel valve</text>
+      <text x="575" y="110" font-size="10" fill="#94a3b8">on/off only — no numbers</text>
+      <text x="575" y="124" font-size="10" fill="#64748b">does not sense temperature</text>
+
+      <!-- Bleed valve (top right) -->
+      <rect x="478" y="45" width="20" height="20" rx="3" fill="#0f172a" stroke="#f59e0b" stroke-width="2"/>
+      <line x1="488" y1="45" x2="488" y2="30" stroke="#f59e0b" stroke-width="2"/>
+      <text x="505" y="32" font-size="11" font-weight="700" fill="#fde68a">Bleed valve</text>
+      <text x="505" y="46" font-size="9.5" fill="#94a3b8">only if cold at top; system cool</text>
+
+      <text x="360" y="235" text-anchor="middle" font-size="11" fill="#64748b">Illustration — your valves may look different. Photograph both ends if unsure.</text>
+    </svg>
+    <div class="diagram-caption">Manual wheel on the right, lockshield on the left. The wheel is not a thermostat.</div>
+  </div>
+
+  <div class="card diagram-card">
+    <h3>Setup B — Thermostatically controlled radiator valve (TRV) + lockshield</h3>
+    <svg viewBox="0 0 720 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Radiator with lockshield on the left and TRV on the right">
+      <rect x="210" y="55" width="300" height="110" rx="10" fill="#1e293b" stroke="#475569" stroke-width="2"/>
+      <g stroke="#334155" stroke-width="2">
+        <line x1="240" y1="65" x2="240" y2="155"/>
+        <line x1="265" y1="65" x2="265" y2="155"/>
+        <line x1="290" y1="65" x2="290" y2="155"/>
+        <line x1="315" y1="65" x2="315" y2="155"/>
+        <line x1="340" y1="65" x2="340" y2="155"/>
+        <line x1="365" y1="65" x2="365" y2="155"/>
+        <line x1="390" y1="65" x2="390" y2="155"/>
+        <line x1="415" y1="65" x2="415" y2="155"/>
+        <line x1="440" y1="65" x2="440" y2="155"/>
+        <line x1="465" y1="65" x2="465" y2="155"/>
+        <line x1="490" y1="65" x2="490" y2="155"/>
+      </g>
+
+      <line x1="130" y1="175" x2="210" y2="175" stroke="#64748b" stroke-width="6"/>
+      <line x1="510" y1="175" x2="590" y2="175" stroke="#64748b" stroke-width="6"/>
+
+      <!-- Lockshield (left) -->
+      <rect x="150" y="158" width="38" height="34" rx="6" fill="#334155" stroke="#94a3b8" stroke-width="2"/>
+      <line x1="169" y1="158" x2="169" y2="146" stroke="#cbd5e1" stroke-width="3"/>
+      <line x1="160" y1="148" x2="118" y2="132" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4 3"/>
+      <text x="25" y="95" font-size="12" font-weight="700" fill="#fca5a5">Lockshield</text>
+      <text x="25" y="110" font-size="10.5" fill="#94a3b8">PLUMBER ONLY</text>
+      <text x="25" y="124" font-size="10" fill="#64748b">balancing valve — do not turn</text>
+
+      <!-- TRV (right) -->
+      <rect x="514" y="153" width="46" height="44" rx="7" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
+      <circle cx="537" cy="175" r="16" fill="#e2e8f0" stroke="#38bdf8" stroke-width="2"/>
+      <text x="537" y="180" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">5</text>
+      <line x1="556" y1="148" x2="586" y2="132" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4 3"/>
+      <text x="575" y="95" font-size="12" font-weight="700" fill="#7dd3fc">TRV — numbered knob</text>
+      <text x="575" y="110" font-size="10" fill="#94a3b8">YOURS — turn gently</text>
+      <text x="575" y="124" font-size="10" fill="#64748b">0–5; senses room temp</text>
+
+      <!-- Bleed valve (top right) -->
+      <rect x="478" y="45" width="20" height="20" rx="3" fill="#0f172a" stroke="#f59e0b" stroke-width="2"/>
+      <line x1="488" y1="45" x2="488" y2="30" stroke="#f59e0b" stroke-width="2"/>
+      <text x="505" y="32" font-size="11" font-weight="700" fill="#fde68a">Bleed valve</text>
+      <text x="505" y="46" font-size="9.5" fill="#94a3b8">only if cold at top; system cool</text>
+
+      <text x="360" y="235" text-anchor="middle" font-size="11" fill="#64748b">Illustration — your valves may look different. Photograph both ends if unsure.</text>
+    </svg>
+    <div class="diagram-caption">TRV on the right, lockshield on the left. The TRV is the only everyday control.</div>
+  </div>
+</div>
+
+<div class="grid-4" style="margin-top:14px;">
+
+  <!-- 1. Lockshield — PLUMBER ONLY -->
+  <div class="card red">
+    <svg class="valve-icon" viewBox="0 0 90 70" xmlns="http://www.w3.org/2000/svg">
+      <rect x="24" y="24" width="42" height="26" rx="6" fill="#334155" stroke="#94a3b8" stroke-width="3"/>
+      <line x1="45" y1="24" x2="45" y2="10" stroke="#cbd5e1" stroke-width="4"/>
+    </svg>
+    <span class="tag tag-red">PLUMBER ONLY</span>
+    <h3>Lockshield — balancing valve</h3>
+    <figure class="photo-slot">
+      <img src="images/radiator-lockshield.jpg" alt="Example: lockshield" onerror="this.parentElement.classList.add('missing')">
+      <div class="photo-fallback"><strong>Photo to add:</strong><br><code>images/radiator-lockshield.jpg</code></div>
+      <figcaption>A small cap or cover at one end.</figcaption>
+    </figure>
+    <p>A small cap or cover at one end of the radiator. It is set once by the installer so heat is shared evenly across the building. Turning it changes the balance of the whole system, not just your room.</p>
+    <p class="small">Don’t remove the cap or turn the spindle.</p>
+  </div>
+
+  <!-- 2. Manual wheel — OLDER SYSTEM -->
+  <div class="card amber">
+    <svg class="valve-icon" viewBox="0 0 90 70" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="45" cy="35" r="22" fill="#1e293b" stroke="#a855f7" stroke-width="3"/>
+      <g stroke="#c4b5fd" stroke-width="2.5">
+        <line x1="45" y1="16" x2="45" y2="54"/>
+        <line x1="26" y1="35" x2="64" y2="35"/>
+        <line x1="32" y1="22" x2="58" y2="48"/>
+        <line x1="58" y1="22" x2="32" y2="48"/>
+      </g>
+    </svg>
+    <span class="tag tag-amber">OLDER SYSTEM</span>
+    <h3>Manual wheel valve</h3>
+    <figure class="photo-slot">
+      <img src="images/radiator-manual-wheel.png" alt="Example: manual wheel valve" onerror="this.parentElement.classList.add('missing')">
+      <div class="photo-fallback"><strong>Photo to add:</strong><br><code>images/radiator-manual-wheel.png</code></div>
+      <figcaption>A plain wheel with no numbers.</figcaption>
+    </figure>
+    <p>A plain wheel with no numbers. It is only an on/off valve — it does not sense room temperature. On older systems this is the “adjustment valve” at one end.</p>
+    <p class="small">Only use it if you need to turn that radiator off completely; otherwise leave it.</p>
+  </div>
+
+  <!-- 3. TRV — YOUR CONTROL -->
+  <div class="card green">
+    <svg class="valve-icon" viewBox="0 0 90 70" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="45" cy="35" r="22" fill="#e2e8f0" stroke="#38bdf8" stroke-width="3"/>
+      <text x="45" y="41" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">5</text>
+    </svg>
+    <span class="tag tag-green">YOUR CONTROL</span>
+    <h3>TRV — thermostatic radiator valve</h3>
+    <figure class="photo-slot">
+      <img src="images/radiator-trv.jpg" alt="Example: TRV" onerror="this.parentElement.classList.add('missing')">
+      <div class="photo-fallback"><strong>Photo to add:</strong><br><code>images/radiator-trv.jpg</code></div>
+      <figcaption>A numbered TRV head.</figcaption>
+    </figure>
+    <p>The numbered knob (0–5, or symbols such as snowflake to sun). It senses room temperature and opens or closes the radiator. Turn it gently. If it feels solid or the radiator never changes, stop and report.</p>
+    <p class="small">Under the head is a small pin. Don’t remove the head or force the pin.</p>
+  </div>
+
+  <!-- 4. Bleed valve — IF COLD AT TOP -->
+  <div class="card">
+    <svg class="valve-icon" viewBox="0 0 90 70" xmlns="http://www.w3.org/2000/svg">
+      <rect x="32" y="20" width="26" height="26" rx="4" fill="#0f172a" stroke="#f59e0b" stroke-width="3"/>
+      <line x1="45" y1="20" x2="45" y2="8" stroke="#f59e0b" stroke-width="3"/>
+      <line x1="38" y1="46" x2="38" y2="56" stroke="#64748b" stroke-width="3"/>
+      <line x1="52" y1="46" x2="52" y2="56" stroke="#64748b" stroke-width="3"/>
+    </svg>
+    <span class="tag tag-blue">IF COLD AT TOP</span>
+    <h3>Bleed valve</h3>
+    <figure class="photo-slot">
+      <img src="images/radiator-bleed-valve.jpg" alt="Example: bleed valve" onerror="this.parentElement.classList.add('missing')">
+      <div class="photo-fallback"><strong>Photo to add:</strong><br><code>images/radiator-bleed-valve.jpg</code></div>
+      <figcaption>The small screw at the top corner.</figcaption>
+    </figure>
+ <p>The small square or slotted screw at the top corner. It releases trapped air. Use only when the system is cool and the radiator is cold at the top. Have a cloth and container ready; open about a quarter turn until the hiss stops, then close.</p>
+<p class="small">You may need a <strong>radiator bleed key</strong> — a small square key, usually sold as a “radiator key”. Some valves take a flat screwdriver or have a thumb turn. If you don’t have the right key, don’t force it with pliers — ask the managing agent or a neighbour.</p>
+<p class="small">Don’t bleed a hot system or a radiator that is hot all over.</p>
+
+</div>
+</div> 
+    <div class="alert alert-amber">
+      <strong>“Adjustment valve” is a loose term.</strong> In most flats it means the <strong>lockshield</strong> (the balancing valve). On older systems it can mean the <strong>manual wheel valve</strong>. If you’re not sure, photograph both ends of the radiator and choose “Unknown” in the report.
+    </div>
+
+  </section>
+
+<!-- ===================== CENTRAL HEATING PROBLEMS ===================== -->
+<section id="heating-problems">
+  <h2>2. Central heating — what to look for</h2>
+  <p class="lead">You don’t need to diagnose anything. Just note what you see; the plumber can take it from there.</p>
+
+  <figure class="photo-slot" style="max-width: 684px; margin: 0 auto 18px auto;">
+    <img src="images/radiator-overall.png"
+         alt="Example: a whole radiator with a valve at each end and the bleed valve at the top"
+         onerror="this.parentElement.classList.add('missing')">
+    <div class="photo-fallback">
+      <strong>Photo to add:</strong><br><code>images/radiator-overall.png</code>
+    </div>
+    <figcaption>A whole radiator — one valve at each end, plus the bleed valve at the top corner.</figcaption>
+  </figure>
+  <div class="grid-3">
+      <div class="card amber">
+        <span class="tag tag-amber">PROBLEM 1</span>
+        <h3>Room too hot or too cold, and the radiator just shrugs</h3>
+        <p><strong>Likely cause:</strong> the TRV pin is stuck open or closed, or the TRV head has given up.</p>
+        <p><strong>Safe check:</strong> turn the numbered knob slowly through its range and back. If it feels solid, or nothing changes, stop.</p>
+        <p class="small"><strong>Please don’t:</strong> force the knob, take the head off, or touch the lockshield.</p>
+        <p class="small"><strong>Worth recording:</strong> TRV setting, whether it moves, whether the radiator heats at 5, and a photo.</p>
+      </div>
+
+      <div class="card amber">
+        <span class="tag tag-amber">PROBLEM 2</span>
+        <h3>One radiator is boiling, another is a fridge</h3>
+        <p><strong>Likely cause:</strong> balancing has drifted, or a lockshield has been twiddled.</p>
+        <p><strong>Safe check:</strong> note which rooms are hot and cold, and whether a cold radiator is cold at the top or bottom.</p>
+        <p class="small"><strong>Please don’t:</strong> adjust lockshields to “fix” a cold room.</p>
+        <p class="small"><strong>Worth recording:</strong> room-by-room heat pattern, TRV settings, cold at top or bottom, photo.</p>
+      </div>
+
+      <div class="card red">
+        <span class="tag tag-red">PROBLEM 3</span>
+        <h3>Whole flat is cold while next door is toasty</h3>
+        <p><strong>Likely cause:</strong> a branch valve was left closed after earlier work — sometimes a neighbouring flat’s.</p>
+        <p><strong>Safe check:</strong> ask whether recent work happened in your flat or next door. Don’t touch valves outside your flat.</p>
+        <p class="small"><strong>Please don’t:</strong> go hunting for valves outside your flat.</p>
+        <p class="small"><strong>Worth recording:</strong> flat number, date, recent work, which radiators are affected.</p>
+      </div>
+
+      <div class="card">
+        <span class="tag tag-blue">PROBLEM 4</span>
+        <h3>Which valve is which? (You’re not alone)</h3>
+        <p><strong>Likely cause:</strong> radiator valves aren’t labelled, and the vocabulary is confusing.</p>
+        <p><strong>Safe check:</strong> use the pictures above. Only the numbered knob is a resident control.</p>
+        <p class="small"><strong>Worth recording:</strong> “Unknown” is a perfectly good answer. A photo of both ends beats a guess.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== HOT WATER ===================== -->
+  <section id="hot-water">
+    <h2>3. Hot water — a few things worth knowing</h2>
+    <p class="lead">The building’s hot water has some quirks. You don’t need to fix them — just note what you see and report it.</p>
+
+    <div class="alert alert-amber">
+      <strong>Known building notes:</strong>
+      <ul>
+        <li>Original Elson-style tanks are rectangular, about 11 gallons (50 litres), with a small cistern on top.</li>
+        <li>They were designed for a 65–70°C primary feed; the communal feed is now around 55°C.</li>
+        <li>So the tank can’t reach 60°C, and usable hot water is roughly 28% less</li>
+        <li>The wax diverter valve may never trip, so primary water can circulate continuously.</li>
+        <li>There is no thermostatic blending valve, so hot taps can deliver at stored temperature — take care with children and vulnerable adults.</li>
+      </ul>
+        </div>
+
+    <h3 class="cupboard-banner">Inside your airing cupboard</h3>
+
+
+<figure class="cupboard-figure">
+  <div class="cupboard-stage">
+    <img src="images/airing-cupboard.jpg" alt="Airing cupboard pipework showing a Danfoss three-port thermostatic mixing valve (KOVM/VMV body with RAVI head) on the return side of an indirect hot water cylinder">
+
+ <svg class="anno-svg" viewBox="0 0 1000 750" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 1 L10 5 L0 9 Z" fill="#ef4444"/>
+    </marker>
+    <marker id="arrPurple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 1 L10 5 L0 9 Z" fill="#7e22ce"/>
+    </marker>
+    <marker id="arrAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 1 L10 5 L0 9 Z" fill="#f59e0b"/>
+    </marker>
+  </defs>
+
+  <!-- 1. PRIMARY FLOW (new GIMP path: down riser, across top pipe, into coil supply) -->
+  <path class="flow-red"
+     fill="none"     
+     d="M 133.5,1 L 138.3,110 L 438.9,97.6 L 609.1,93.3 L 678.7,88.7 L 714.1,93.8 L 794.2,111.6 L 826.8,124 L 841.6,134 L 845.6,144.1 L 838.3,151.9 L 814.6,163 L 802.7,169.9"
+        marker-end="url(#arrRed)"/>
+
+  <!-- 2.  BRANCH: tee drops from top flow pipe to B -->
+  <path class="flow-" fill="none"
+        d="M 472.1,99 L 479.1,111.7 L 481.2,130.7 L 482.1,182.3"
+        marker-end="url(#arrAmber)"/>
+
+  <!-- 3. COIL RETURN: from tank coil return, up and left into A -->
+  <path class="flow-purple" fill="none"
+        d="M 718.5,505.1 L 780.8,567.4 L 828.4,600.7 L 851.0,603.5 L 860.0,592.1 L 864.3,573.8 L 863.9,550.9 L 858.2,517.9 L 852.0,493.2 L 826.1,403.3 L 805.2,346.6 L 791.3,301.7 L 778.0,279.6 L 758.6,262.4 L 738.0,249.7 L 712.3,245.6 L 681.2,244.3 L 637.6,243.9 L 593.6,243.7 L 564.9,243.9"
+        marker-end="url(#arrPurple)"/>
+
+  <!-- 4. COMMON RETURN: from AB down, left along bottom pipe, through gate valve, up left riser to  -->
+  <path class="flow-purple" fill="none"
+        d="M 512.5,302.3 L 509.5,367.5 L 508.7,421.0 L 506.8,463.4 L 499.7,486.8 L 487.6,504.7 L 469.7,519.5 L 448.8,528.7 L 422.6,532.5 L 376.3,533.4 L 314.6,531.6 L 216.6,532.5 L 90.9,527.2 L 42.1,525.1 L 30.2,521.0 L 36.2,512.5 L 54.2,503.5 L 77.5,495.9 L 92.3,484.6 L 93.5,454.0 L 94.0,270.2 L 93.9,169.0 L 96.1,40.4 L 94.3,1.0"
+        marker-end="url(#arrPurple)"/>
+     <!-- 5. TANK COIL (zigzag, red dotted) -->
+  <path class="flow-coil" fill="none"
+        d="M 768.2,169.0 L 627.5,198.1 L 771.3,214.8 L 634.0,262.8 L 764.5,286.6 L 637.6,313.8 L 772.9,335.8 L 644.1,369.0 L 774.8,387.8 L 649.9,435.3 L 695.7,466.4"/>
+  <!-- Valve body outline (subtle) -->
+  <rect x="445" y="175" width="125" height="145" rx="8"
+        fill="rgba(4,7,6,0.06)" stroke="#f59e0b" stroke-width="2.5" stroke-dasharray="6 4"/>
+
+  <!-- RAVI head ring -->
+  <ellipse cx="415" cy="252" rx="34" ry="24" fill="none" stroke="#f59e0b" stroke-width="3"/>
+
+  <!-- Short internal flow hints -->
+  <line x1="486" y1="198" x2="504" y2="292" stroke="#f59e0b" stroke-width="2.5" stroke-dasharray="4 4" opacity="0.7"/>
+  <line x1="556" y1="246" x2="522" y2="292" stroke="#f472b6" stroke-width="2.5" stroke-dasharray="4 4" opacity="0.7"/>
+
+  <!-- Gate valve rings -->
+  <circle cx="245" cy="108" r="17" fill="none" stroke="#38bdf8" stroke-width="3"/>
+  <circle cx="169.25" cy="526.5" r="17" fill="none" stroke="#38bdf8" stroke-width="3"/>
+
+  <!-- Labels -->
+  <!-- Labels -->
+  <text x="134" y="26" class="anno-sub" style="fill:#fca5a5;">↓</text>
+  <text x="148" y="26" class="anno-sub" style="fill:#fca5a5;">FLOW</text>
+  <text x="148" y="46" class="anno-sub" style="fill:#fca5a5;">from roofspace riser</text>
+
+  <text x="20" y="182" class="anno-sub" style="fill:#d8b4fe;">RETURN ↑ to roofspace riser</text>
+
+  <text x="202" y="78" class="anno-sub">isolating valve</text>
+  <text x="172" y="515" class="anno-sub">isolating valve</text>
+
+  <text x="495" y="175" class="anno-sub" style="fill:#fde68a;">B: bypass in (from flow tee)</text>
+  <text x="580" y="238" class="anno-sub" style="fill:#d8b4fe;">A: coil return in</text>
+  <text x="525" y="332" class="anno-sub" style="fill:#d8b4fe;">AB: common out → return</text>
+
+  <text x="193" y="229" class="anno-tag" font-size="17">thermostat adjustment</text>
+  <text x="896.5" y="268.5" text-anchor="end" class="anno-sub" style="font-size:15px;">capillary → temp. sensor</text>
+
+  <text x="780" y="540" class="anno-sub">from cylinder coil return</text>
+  <text x="840" y="90" text-anchor="end" class="anno-sub">to coil supply</text>
+
+  <text x="385" y="455" text-anchor="middle" class="anno-tag" font-size="20">LEFT: cold tank side</text>
+  <text x="745" y="455" text-anchor="middle" class="anno-tag" font-size="20">RIGHT: hot tank side</text>
+</svg>
+
+    <!-- Clutter fade + corrected explanation -->
+    <div class="clutter-cover">
+      <div class="cover-card">
+        <strong>Correct return-side mixing (Danfoss KOVM/VMV + RAVI):</strong>
+        flow tees to the coil supply and to <strong>B</strong>; coil return enters <strong>A</strong>;
+        A and B mix inside the valve and exit via <strong>AB</strong> to the return.
+        Cold tank: A open, B closed. As tank warms, wax head progressively closes A and opens B —
+        continuously variable, not a switch. At ~55°C feed it may never reach the ~60°C setpoint,
+        so flow stays through the coil continuously.
+        <br><br>
+        <strong>Warning:</strong> connecting boiler flow into <strong>AB</strong> reverses this body —
+        AB-in is the convention for a <em>flow-side diverting</em> valve, not this return-side mixer.
+        Check the cast arrow on the brass body.
+      </div>
+    </div>
+  </div>
+
+  <figcaption class="cupboard-legend">
+    <span><i class="leg-dot" style="background:#ef4444;"></i> Primary flow (boiler → coil supply)</span>
+    <span><i class="leg-dot" style="background:#a855f7;"></i> Return (coil → A → AB → boiler return)</span>
+    <span><i class="leg-dot" style="background:#f59e0b;"></i> Bypass (Flow → B → AB → return, only when tank hot)</span>
+    <span><i class="leg-dot" style="background:#f472b6;"></i> Internal selector A/B → AB</span>
+  </figcaption>
+</figure>
+
+<div class="grid-2" style="margin-top:14px;">
+  <div class="card">
+    <h3>Yes, you can measure the temperature</h3>
+    <p>It’s useful — and easy. Run the hot tap for about a minute to clear the dead leg, fill a heatproof jug or mug (1–2 litres), and read a thermometer. Note the reading in the report.</p>
+    <p class="small">Water can be very hot. Use a container with a handle, keep children clear, and don’t use glass.</p>
+    <p class="small">Do this at the bath, basin and kitchen hot taps. The readings tell us whether the tank is getting hot enough.</p>
+  </div>
+</div>
+</section>
+  <!-- ===================== SURVEY FORM ===================== -->
+  <section id="survey">
+    <h2>4. Your report — fill in what you can</h2>
+    <p class="lead">Use “Unknown” freely. A record of uncertainty is still useful. Save the draft as you go; nothing leaves this device until you choose to send it.</p>
+
+    <form id="surveyForm" onsubmit="return false;">
+
+      <fieldset>
+        <legend>A quick hello</legend>
+        <div class="grid-3">
+          <div class="field"><label for="date">Date</label><input type="date" id="date"></div>
+          <div class="field"><label for="residentName">Your name (optional)</label><input type="text" id="residentName"></div>
+          <div class="field"><label for="contact">Contact (optional)</label><input type="text" id="contact" placeholder="phone or email"></div>
+          <div class="field"><label for="agentEmail">Managing agent email</label><input type="email" id="agentEmail" placeholder="e.g. repairs@agent.co.uk"></div>
+          <div class="field"><label for="urgent">Urgent / vulnerable resident?</label>
+            <select id="urgent">
+              <option>No</option>
+              <option>Yes — no heat or hot water, or vulnerable resident</option>
+            </select>
+          </div>
+          <div class="field"><label for="scope">Whole flat or some rooms?</label>
+            <select id="scope">
+              <option>Whole flat</option>
+              <option>Some rooms</option>
+              <option>Not sure</option>
+            </select>
+          </div>
+          <div class="field"><label for="recentWork">Recent work in your flat or a neighbouring flat?</label>
+            <select id="recentWork">
+              <option>No</option>
+              <option>Yes — my flat</option>
+              <option>Yes — neighbouring flat</option>
+              <option>Not sure</option>
+            </select>
+          </div>
+          <div class="field"><label for="tankType">Hot water tank type (airing cupboard)</label>
+            <select id="tankType">
+              <option>Original Elson-style rectangular tank with small cistern on top</option>
+              <option>Replacement vented cylinder</option>
+              <option>Unvented mains-pressure cylinder</option>
+              <option>Unknown</option>
+            </select>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Radiators — one row per radiator</legend>
+        <div id="radRows"></div>
+        <div class="actions">
+          <button type="button" class="btn-primary" id="addRad">+ Add radiator</button>
+        </div>
+        <p class="hint">For each radiator, record what is at each end. If unsure choose “Unknown” and attach a photo. TRV setting: the number on the knob, or “—”.</p>
+      </fieldset>
+
+      <fieldset>
+        <legend>Hot water checks</legend>
+        <div class="grid-3">
+          <div class="field"><label for="hwBath">Hot water at bath</label>
+            <select id="hwBath"><option>Yes</option><option>No</option><option>Partial / intermittent</option><option>Unknown</option></select>
+          </div>
+          <div class="field"><label for="hwBasin">Hot water at basin</label>
+            <select id="hwBasin"><option>Yes</option><option>No</option><option>Partial / intermittent</option><option>Unknown</option></select>
+          </div>
+          <div class="field"><label for="hwKitchen">Hot water at kitchen</label>
+            <select id="hwKitchen"><option>Yes</option><option>No</option><option>Partial / intermittent</option><option>Unknown</option></select>
+          </div>
+          <div class="field"><label for="hwRunsOut">Runs out quickly?</label>
+            <select id="hwRunsOut"><option>No</option><option>Yes — runs out quickly</option><option>Unknown</option></select>
+          </div>
+          <div class="field"><label for="hwTemp">Temperature feel</label>
+            <select id="hwTemp"><option>Normal</option><option>Very hot</option><option>Lukewarm</option><option>Unknown</option></select>
+          </div>
+          <div class="field"><label for="hwOverflow">Water running outside?</label>
+            <select id="hwOverflow"><option>No</option><option>Yes</option><option>Unknown</option></select>
+          </div>
+          <div class="field"><label for="hwNoise">Noise from hot water?</label>
+            <select id="hwNoise"><option>No</option><option>Yes</option><option>Unknown</option></select>
+          </div>
+        </div>
+
+        <div class="grid-3" style="margin-top:8px;">
+          <div class="field"><label for="hwTempBath">Bath hot water temperature (°C)</label><input type="text" id="hwTempBath" placeholder="e.g. 52"></div>
+          <div class="field"><label for="hwTempBasin">Basin hot water temperature (°C)</label><input type="text" id="hwTempBasin" placeholder="e.g. 51"></div>
+          <div class="field"><label for="hwTempKitchen">Kitchen hot water temperature (°C)</label><input type="text" id="hwTempKitchen" placeholder="e.g. 53"></div>
+        </div>
+
+        <div class="field"><label for="hwNotes">Hot water notes</label><textarea id="hwNotes" placeholder="e.g. runs out after one bath; very hot at bath; overflow outside since Tuesday"></textarea></div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Safety check</legend>
+        <div class="checkbox-row"><input type="checkbox" id="safeNoForce"><label for="safeNoForce">Didn’t force any radiator valve.</label></div>
+        <div class="checkbox-row"><input type="checkbox" id="safeNoLockshield"><label for="safeNoLockshield">Didn’t adjust lockshield / balancing valves.</label></div>
+        <div class="checkbox-row"><input type="checkbox" id="safeNoHotBleed"><label for="safeNoHotBleed">Didn’t bleed a hot radiator or remove a TRV head.</label></div>
+        <div class="checkbox-row"><input type="checkbox" id="safeUnderstand"><label for="safeUnderstand">Yes, I know this report doesn’t replace fault reporting to the managing agent.</label></div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Finally — which flat?</legend>
+        <div class="field">
+          <label for="flat">Flat number</label>
+          <input type="text" id="flat" placeholder="e.g. 72">
+        </div>
+      </fieldset>
+
+      <div class="actions">
+        <button type="button" class="btn-primary" onclick="saveDraft()">💾 Save draft</button>
+        <button type="button" onclick="loadDraft()">📂 Load draft</button>
+        <button type="button" class="btn-warn" onclick="clearDraft()">⟲ Clear</button>
+        <button type="button" onclick="refreshSummary()">🔄 Refresh summary</button>
+        <button type="button" onclick="copySummary()">📋 Copy summary</button>
+        <button type="button" onclick="downloadJSON()">📥 JSON</button>
+        <button type="button" onclick="downloadCSV()">📥 CSV</button>
+        <button type="button" class="btn-primary" onclick="emailReport()">✉ Email managing agent</button>
+        <button type="button" onclick="window.print()">🖨 Print</button>
+      </div>
+
+      <div class="field">
+        <label for="summaryBox">Report preview — you can edit this before copying or emailing</label>
+        <textarea id="summaryBox" rows="12"></textarea>
+      </div>
+
+      <div id="status" class="status"></div>
+
+    </form>
+  </section>
+
+  <div class="alert alert-info">
+    <strong>Please also report through the managing agent’s normal channel.</strong> This page gives you a clear record to send with your report. It does not replace the managing agent’s process. Privacy: the draft is saved only in this browser on this device; nothing is uploaded. If you email the report, your email app will send it.
+  </div>
+  <div class="plaque">
+    <p>Thank you for taking the trouble — a house is kept in good heart by small acts of care.</p>
+    <small>ARCHER HOUSE · RESIDENTS' HEATING &amp; HOT WATER RECORD</small>
+    <p style="margin-top:12px; font-size:12.5px; font-style:normal;">
+      <a href="https://www.youtube.com/watch?v=yS8NjrzEvEE" target="_blank" rel="noopener noreferrer" style="color:var(--brass); text-decoration:none; border-bottom:1px dotted var(--brass);">&#9834; Listen: Jean Redpath — <em>Riddles Wisely Expounded</em></a>
+    </p>
+  </div>
+
+
+</div>
+
+<script>
+/* =========================================================
+   DATA / STORAGE
+   ========================================================= */
+const STORAGE_KEY = 'archer_heating_report_v1';
+
+function $(id) { return document.getElementById(id); }
+
+function showStatus(msg) {
+  const el = $('status');
+  if (el) el.textContent = msg;
+  clearTimeout(showStatus._t);
+  showStatus._t = setTimeout(() => { if (el) el.textContent = ''; }, 3500);
+}
+
+function todayISO() {
+  const d = new Date();
+  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+}
+
+/* =========================================================
+   RADIATOR ROWS
+   ========================================================= */
+const VALVE_OPTIONS = [
+  'Unknown / not sure',
+  'TRV (numbered knob)',
+  'Manual wheel (no numbers)',
+  'Lockshield (cap/spindle)',
+  'No valve / capped'
+];
+const SIDE_OPTIONS = [
+  'Not sure',
+  'Courtyard side',
+  'Outside / street side'
+];
+const TRV_MOVES_OPTIONS = [
+  'Unknown',
+  'Yes — moves freely',
+  'Stiff',
+  'Stuck / will not move',
+  'No TRV'
+];
+const HEAT_OPTIONS = [
+  'Unknown',
+  'Hot top and bottom',
+  'Cold at top',
+  'Cold at bottom',
+  'Cold all over',
+  'Uneven / some rooms only'
+];
+
+function escapeHtml(s) {
+  return String(s == null ? '' : s)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+function escapeAttr(s) { return escapeHtml(s); }
+
+function optionsHTML(list) {
+  return list.map(v => `<option value="${escapeAttr(v)}">${escapeHtml(v)}</option>`).join('');
+}
+
+function addRadRow(data) {
+  data = data || {};
+  const div = document.createElement('div');
+  div.className = 'rad-row';
+  div.innerHTML = `
+    <div class="field"><label>Room</label><input type="text" data-f="room" placeholder="e.g. Living room"></div>
+    <div class="field"><label>Side of building</label><select data-f="side">${optionsHTML(SIDE_OPTIONS)}</select></div>
+    <div class="field"><label>Valve at end A</label><select data-f="valveA">${optionsHTML(VALVE_OPTIONS)}</select></div>
+    <div class="field"><label>Valve at end B</label><select data-f="valveB">${optionsHTML(VALVE_OPTIONS)}</select></div>
+    <div class="field"><label>TRV setting</label><input type="text" data-f="trvSetting" placeholder="0–5 or —"></div>
+    <div class="field"><label>Does TRV move?</label><select data-f="trvMoves">${optionsHTML(TRV_MOVES_OPTIONS)}</select></div>
+    <div class="field"><label>Heat pattern</label><select data-f="heat">${optionsHTML(HEAT_OPTIONS)}</select></div>
+    <div class="field"><label>Notes</label><input type="text" data-f="notes" placeholder="noise, leak, photo name"></div>
+    <button type="button" class="btn btn-danger btn-small" onclick="removeRad(this)">Remove</button>
+  `;
+  $('radRows').appendChild(div);
+
+  const set = (name, val) => {
+    const el = div.querySelector(`[data-f="${name}"]`);
+    if (!el) return;
+    if (el.tagName === 'SELECT') {
+      const ok = Array.from(el.options).some(o => o.value === val);
+      el.value = ok ? val : el.options[0].value;
+    } else {
+      el.value = val || '';
+    }
+  };
+  set('room', data.room || '');
+  set('side', data.side || 'Not sure');
+  set('valveA', data.valveA || 'Unknown / not sure');
+  set('valveB', data.valveB || 'Unknown / not sure');
+  set('trvSetting', data.trvSetting || '');
+  set('trvMoves', data.trvMoves || 'Unknown');
+  set('heat', data.heat || 'Unknown');
+  set('notes', data.notes || '');
+}
+
+function removeRad(btn) {
+  const row = btn.closest('.rad-row');
+  if (row) row.remove();
+  if (!document.querySelectorAll('.rad-row').length) addRadRow();
+  showStatus('Radiator row removed.');
+}
+
+function renderRadiators(rads) {
+  $('radRows').innerHTML = '';
+  if (!rads || !rads.length) rads = [{}];
+  rads.forEach(r => addRadRow(r));
+}
+
+/* =========================================================
+   COLLECT / POPULATE
+   ========================================================= */
+function collectReport() {
+  const val = id => { const el = $(id); return el ? el.value.trim() : ''; };
+  const chk = id => { const el = $(id); return el ? el.checked : false; };
+
+  const radiators = Array.from(document.querySelectorAll('.rad-row')).map(row => {
+    const f = name => {
+      const el = row.querySelector(`[data-f="${name}"]`);
+      return el ? el.value.trim() : '';
+    };
+    return {
+      room: f('room'),
+      side: f('side'),
+      valveA: f('valveA'),
+      valveB: f('valveB'),
+      trvSetting: f('trvSetting'),
+      trvMoves: f('trvMoves'),
+      heat: f('heat'),
+      notes: f('notes')
+    };
+  });
+
+  return {
+    flat: val('flat'),
+    date: val('date'),
+    residentName: val('residentName'),
+    contact: val('contact'),
+    agentEmail: val('agentEmail'),
+    urgent: val('urgent'),
+    scope: val('scope'),
+    recentWork: val('recentWork'),
+    tankType: val('tankType'),
+    radiators,
+    hwBath: val('hwBath'),
+    hwBasin: val('hwBasin'),
+    hwKitchen: val('hwKitchen'),
+    hwRunsOut: val('hwRunsOut'),
+    hwTemp: val('hwTemp'),
+    hwTempBath: val('hwTempBath'),
+    hwTempBasin: val('hwTempBasin'),
+    hwTempKitchen: val('hwTempKitchen'),
+    hwOverflow: val('hwOverflow'),
+    hwNoise: val('hwNoise'),
+    hwNotes: val('hwNotes'),
+    safeNoForce: chk('safeNoForce'),
+    safeNoLockshield: chk('safeNoLockshield'),
+    safeNoHotBleed: chk('safeNoHotBleed'),
+    safeUnderstand: chk('safeUnderstand')
+  };
+}
+
+function populateReport(data) {
+  if (!data) return;
+  const set = (id, v) => { const el = $(id); if (el && v != null) el.value = v; };
+  set('flat', data.flat || '');
+  set('date', data.date || todayISO());
+  set('residentName', data.residentName || '');
+  set('contact', data.contact || '');
+  set('agentEmail', data.agentEmail || '');
+  set('urgent', data.urgent || 'No');
+  set('scope', data.scope || 'Whole flat');
+  set('recentWork', data.recentWork || 'No');
+  set('tankType', data.tankType || 'Unknown');
+
+  set('hwBath', data.hwBath || 'Yes');
+  set('hwBasin', data.hwBasin || 'Yes');
+  set('hwKitchen', data.hwKitchen || 'Yes');
+  set('hwRunsOut', data.hwRunsOut || 'No');
+  set('hwTemp', data.hwTemp || 'Normal');
+  set('hwTempBath', data.hwTempBath || '');
+  set('hwTempBasin', data.hwTempBasin || '');
+  set('hwTempKitchen', data.hwTempKitchen || '');
+  set('hwOverflow', data.hwOverflow || 'No');
+  set('hwNoise', data.hwNoise || 'No');
+  set('hwNotes', data.hwNotes || '');
+
+  $('safeNoForce').checked = !!data.safeNoForce;
+  $('safeNoLockshield').checked = !!data.safeNoLockshield;
+  $('safeNoHotBleed').checked = !!data.safeNoHotBleed;
+  $('safeUnderstand').checked = !!data.safeUnderstand;
+
+  renderRadiators(data.radiators || []);
+}
+
+/* =========================================================
+   SUMMARY
+   ========================================================= */
+function buildSummary() {
+  const r = collectReport();
+  const lines = [];
+  lines.push('ARCHER HOUSE — RADIATOR & HOT WATER REPORT');
+  lines.push('Flat: ' + (r.flat || '(not given)'));
+  lines.push('Date: ' + (r.date || '(not given)'));
+  if (r.residentName) lines.push('Resident: ' + r.residentName);
+  if (r.contact) lines.push('Contact: ' + r.contact);
+  lines.push('Urgent / vulnerable: ' + r.urgent);
+  lines.push('Scope: ' + r.scope);
+  lines.push('Recent work: ' + r.recentWork);
+  lines.push('Tank type: ' + r.tankType);
+  lines.push('');
+
+  lines.push('RADIATORS (' + r.radiators.length + '):');
+  if (!r.radiators.length) {
+    lines.push('(none recorded)');
+  } else {
+    r.radiators.forEach((rad, i) => {
+      lines.push(
+        `${i + 1}. ${rad.room || '(room not given)'} — Side: ${rad.side}; ` +
+        `End A: ${rad.valveA}; End B: ${rad.valveB}; ` +
+        `TRV setting: ${rad.trvSetting || '—'}; TRV moves: ${rad.trvMoves}; ` +
+        `Heat: ${rad.heat}; Notes: ${rad.notes || '—'}`
+      );
+    });
+  }
+  lines.push('');
+
+  lines.push('HOT WATER:');
+  lines.push('Bath hot: ' + r.hwBath);
+  lines.push('Basin hot: ' + r.hwBasin);
+  lines.push('Kitchen hot: ' + r.hwKitchen);
+  lines.push('Runs out quickly: ' + r.hwRunsOut);
+  lines.push('Temperature feel: ' + r.hwTemp);
+  lines.push('Temperature readings — Bath: ' + (r.hwTempBath || '—') + '°C; Basin: ' + (r.hwTempBasin || '—') + '°C; Kitchen: ' + (r.hwTempKitchen || '—') + '°C');
+  lines.push('Overflow outside: ' + r.hwOverflow);
+  lines.push('Noise: ' + r.hwNoise);
+  if (r.hwNotes) lines.push('Hot water notes: ' + r.hwNotes);
+  lines.push('');
+
+  lines.push('SAFETY CHECK:');
+  lines.push('Did not force valves: ' + (r.safeNoForce ? 'Yes' : 'No'));
+  lines.push('Did not adjust lockshields: ' + (r.safeNoLockshield ? 'Yes' : 'No'));
+  lines.push('Did not bleed hot radiator / remove TRV head: ' + (r.safeNoHotBleed ? 'Yes' : 'No'));
+  lines.push('Understands not a replacement for managing agent report: ' + (r.safeUnderstand ? 'Yes' : 'No'));
+  lines.push('');
+  lines.push('This is a resident record, not a diagnosis. Please also report through the managing agent normal channel.');
+  return lines.join('\n');
+}
+
+function refreshSummary() {
+  $('summaryBox').value = buildSummary();
+  showStatus('Summary refreshed.');
+}
+
+/* =========================================================
+   SAVE / LOAD / CLEAR
+   ========================================================= */
+function saveDraft() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(collectReport()));
+    showStatus('Draft saved on this device.');
+  } catch (e) {
+    showStatus('Could not save draft in this browser.');
+  }
+}
+
+function loadDraft() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) { showStatus('No saved draft found.'); return; }
+    populateReport(JSON.parse(raw));
+    showStatus('Draft loaded from this device.');
+  } catch (e) {
+    showStatus('Could not load draft.');
+  }
+}
+
+function clearDraft() {
+  if (!confirm('Clear the form and remove the saved draft on this device?')) return;
+  try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+  $('surveyForm').reset();
+  $('date').value = todayISO();
+  renderRadiators([{}]);
+  $('summaryBox').value = '';
+  showStatus('Cleared.');
+}
+
+/* =========================================================
+   EXPORT
+   ========================================================= */
+function downloadBlob(filename, mime, text) {
+  const blob = new Blob([text], { type: mime });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+
+function downloadJSON() {
+  const data = collectReport();
+  downloadBlob('archer_heating_report.json', 'application/json', JSON.stringify(data, null, 2));
+  showStatus('JSON downloaded.');
+}
+
+function csvEscape(v) {
+  return '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
+}
+
+function downloadCSV() {
+  const r = collectReport();
+  const header = [
+    'Flat','Date','Resident','Contact','Urgent','Scope','RecentWork','TankType',
+    'Room','Side','ValveA','ValveB','TRVSetting','TRVMoves','HeatPattern','RadNotes',
+    'HotWaterBath','HotWaterBasin','HotWaterKitchen','RunsOutQuickly','HotWaterTempFeel',
+    'TempBathC','TempBasinC','TempKitchenC','OverflowOutside','HotWaterNoise','HotWaterNotes',
+    'SafeNoForce','SafeNoLockshield','SafeNoHotBleed','SafeUnderstand'
+  ];
+  const rows = [];
+  const rads = r.radiators.length ? r.radiators : [{}];
+  rads.forEach(rad => {
+    rows.push([
+      r.flat, r.date, r.residentName, r.contact, r.urgent, r.scope, r.recentWork, r.tankType,
+      rad.room || '', rad.side || '', rad.valveA || '', rad.valveB || '', rad.trvSetting || '', rad.trvMoves || '', rad.heat || '', rad.notes || '',
+      r.hwBath, r.hwBasin, r.hwKitchen, r.hwRunsOut, r.hwTemp, r.hwTempBath || '', r.hwTempBasin || '', r.hwTempKitchen || '',
+      r.hwOverflow, r.hwNoise, r.hwNotes,
+      r.safeNoForce ? 'Yes' : 'No',
+      r.safeNoLockshield ? 'Yes' : 'No',
+      r.safeNoHotBleed ? 'Yes' : 'No',
+      r.safeUnderstand ? 'Yes' : 'No'
+    ]);
+  });
+  const csv = [header.map(csvEscape).join(',')].concat(rows.map(row => row.map(csvEscape).join(','))).join('\n');
+  downloadBlob('archer_heating_report.csv', 'text/csv;charset=utf-8;', csv);
+  showStatus('CSV downloaded.');
+}
+
+/* =========================================================
+   COPY / EMAIL
+   ========================================================= */
+function getSummaryText() {
+  const box = $('summaryBox');
+  if (!box.value.trim()) box.value = buildSummary();
+  return box.value;
+}
+
+function copySummary() {
+  const text = getSummaryText();
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(() => showStatus('Summary copied.')).catch(() => fallbackCopy(text));
+  } else {
+    fallbackCopy(text);
+  }
+}
+
+function fallbackCopy(text) {
+  const box = $('summaryBox');
+  box.focus();
+  box.select();
+  try { document.execCommand('copy'); showStatus('Summary copied.'); }
+  catch (e) { showStatus('Could not copy. Select the text manually.'); }
+}
+
+function emailReport() {
+  const r = collectReport();
+  const email = r.agentEmail;
+  if (!email) {
+    showStatus('Enter the managing agent email address first, or use Copy summary.');
+    $('agentEmail').focus();
+    return;
+  }
+  const body = getSummaryText();
+  const subject = `Archer House heating/hot water report — Flat ${r.flat || '(not given)'}`;
+  if (body.length > 1800) {
+    if (!confirm('This report is long. Some email apps truncate long mailto bodies. Continue anyway? (You can also use Copy summary and paste.)')) return;
+  }
+  const url = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  window.location.href = url;
+  showStatus('Opening your email app with the report. Please check it before sending.');
+}
+
+/* =========================================================
+   INIT
+   ========================================================= */
+(function init() {
+  $('date').value = todayISO();
+  renderRadiators([{}]);
+
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      populateReport(JSON.parse(raw));
+      showStatus('Saved draft loaded from this device.');
+    }
+  } catch (e) {}
+
+  $('addRad').addEventListener('click', () => { addRadRow(); showStatus('Radiator row added.'); });
+
+  let summaryDirty = false;
+  $('summaryBox').addEventListener('input', () => { summaryDirty = true; });
+  $('surveyForm').addEventListener('input', () => {
+    if (!summaryDirty) $('summaryBox').value = buildSummary();
+  });
+})();
+</script>
+</body>
+</html>
