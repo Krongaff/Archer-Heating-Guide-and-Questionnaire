@@ -570,18 +570,18 @@
 
   <div class="top">
     <h1>Radiators and Hot Water — A Practical Guide for Archer House Residents — and a Form You Can Fill In</h1>
-  <div class="sub">See which valve is which on a radiator, work out if your radiators and hot water are functioning properly, and prepare a short report for the managing agent. Drafts stay on your device until you choose to send them.</div>
+  <div class="sub">See which valve is which on a radiator, work out if your radiators and hot water are functioning properly, and prepare a short report for the Archer House RMC board. Drafts stay on your device until you choose to send them.</div>
   </div>
 
   <p class="motto">A well-kept house is a quiet pleasure.</p>
 
   <div class="alert alert-info">
-    <strong>How to</strong> use this page: <strong>Sections 1 &amp; 2 — BACKGROUND INFO on radiators:</strong> Room by room, are they working? Identify the valves and find out. <strong>Section 3 — BACKGROUND INFO on hot water:</strong> Do you still have these types of tanks? Maybe you have a shower pump or someone has installed a different setup in the past. <strong>Section 4 — YOUR SAY:</strong> Set your findings down as a record of your efforts today. Email it to yourself or, ideally, to the RMC address where everyone’s findings will be used to keep the system working properly. Problems like leaks should still be reported through the managing agent’s normal channel (<a href="[MANAGING_AGENT_URL]" style="color:var(--brass);">[Managing Agent Portal]</a> or <a href="mailto:[MANAGING_AGENT_EMAIL]" style="color:var(--brass);">[MANAGING_AGENT_EMAIL]</a>) — this page is a record, not a replacement.
+    <strong>How to</strong> use this page: <strong>Sections 1 &amp; 2 — BACKGROUND INFO on radiators:</strong> Room by room, are they working? Identify the valves and find out. <strong>Section 3 — BACKGROUND INFO on hot water:</strong> Do you still have these types of tanks? Maybe you have a shower pump or someone has installed a different setup in the past. <strong>Section 4 — YOUR SAY:</strong> Set your findings down as a record of your efforts today. Email it to yourself or, ideally, to the RMC survey collation address (<a href="mailto:bvl.info@use.startmail.com" style="color:var(--brass);">bvl.info@use.startmail.com</a>) where everyone’s findings will be used by the board to keep the system working properly. Urgent problems like leaks should still be reported straight away through your normal emergency channel — this survey page is an estate-wide record, not an emergency service.
   </div>
   <div class="alert alert-warn">
     <strong>Radiators wisely expounded</strong> <em>(with deep respect &amp; apologies to the late, great Jean Redpath, whose voice could warm a winter room as well as any communal boiler)</em>:
     <br><br><strong>1.</strong> Please don’t force valves that won’t budge (a forced valve becomes a replaced valve).
-    <br><strong>2.</strong> If there’s a leak, a smell of gas, or a vulnerable resident with no heat or hot water, call the managing agent (<a href="mailto:[MANAGING_AGENT_EMAIL]" style="color:inherit; text-decoration:underline;">[MANAGING_AGENT_EMAIL]</a>) or emergency line on <strong>[EMERGENCY_PHONE_NUMBER]</strong> now.
+    <br><strong>2.</strong> If there’s a leak, a smell of gas, or a vulnerable resident with no heat or hot water, call your normal emergency repair line or <strong>[EMERGENCY_PHONE_NUMBER]</strong> now (for a smell of gas, call the National Gas Emergency Service on <strong>0800 111 999</strong>).
   </div>
   <!-- ===================== VALVE IDENTIFICATION ===================== -->
   <section id="valves">
@@ -767,7 +767,7 @@
       <figcaption>The small screw at the top corner.</figcaption>
     </figure>
  <p>The small square or slotted screw at the top corner. It releases trapped air. Use only when the system is cool and the radiator is cold at the top. Have a cloth and container ready; open about a quarter turn until the hiss stops, then close.</p>
-<p class="small">You may need a <strong>radiator bleed key</strong> — a small square key, usually sold as a “radiator key”. Some valves take a flat screwdriver or have a thumb turn. If you don’t have the right key, don’t force it with pliers — ask the managing agent or a neighbour.</p>
+<p class="small">You may need a <strong>radiator bleed key</strong> — a small square key, usually sold as a “radiator key”. Some valves take a flat screwdriver or have a thumb turn. If you don’t have the right key, don’t force it with pliers — ask a neighbour or the RMC.</p>
 <p class="small">Don’t bleed a hot system or a radiator that is hot all over.</p>
 
 </div>
@@ -976,7 +976,7 @@
           <div class="field"><label for="date">Date</label><input type="date" id="date"></div>
           <div class="field"><label for="residentName">Your name (optional)</label><input type="text" id="residentName"></div>
           <div class="field"><label for="contact">Contact (optional)</label><input type="text" id="contact" placeholder="phone or email"></div>
-          <div class="field"><label for="agentEmail">Managing agent email</label><input type="email" id="agentEmail" placeholder="e.g. repairs@agent.co.uk"></div>
+          <div class="field"><label for="agentEmail">Send report to (RMC Survey Alias — editable)</label><input type="email" id="agentEmail" value="bvl.info@use.startmail.com"></div>
           <div class="field"><label for="urgent">Urgent / vulnerable resident?</label>
             <select id="urgent">
               <option>No</option>
@@ -1058,7 +1058,7 @@
         <div class="checkbox-row"><input type="checkbox" id="safeNoForce"><label for="safeNoForce">Didn’t force any radiator valve.</label></div>
         <div class="checkbox-row"><input type="checkbox" id="safeNoLockshield"><label for="safeNoLockshield">Didn’t adjust lockshield / balancing valves.</label></div>
         <div class="checkbox-row"><input type="checkbox" id="safeNoHotBleed"><label for="safeNoHotBleed">Didn’t bleed a hot radiator or remove a TRV head.</label></div>
-        <div class="checkbox-row"><input type="checkbox" id="safeUnderstand"><label for="safeUnderstand">Yes, I know this report doesn’t replace fault reporting to the managing agent.</label></div>
+        <div class="checkbox-row"><input type="checkbox" id="safeUnderstand"><label for="safeUnderstand">Yes, I know this survey record doesn’t replace normal emergency fault reporting.</label></div>
       </fieldset>
 
       <fieldset>
@@ -1077,7 +1077,7 @@
         <button type="button" onclick="copySummary()">📋 Copy summary</button>
         <button type="button" onclick="downloadJSON()">📥 JSON</button>
         <button type="button" onclick="downloadCSV()">📥 CSV</button>
-        <button type="button" class="btn-primary" onclick="emailReport()">✉ Email managing agent</button>
+        <button type="button" class="btn-primary" onclick="emailReport()">✉ Email report to bvl.info</button>
         <button type="button" onclick="window.print()">🖨 Print</button>
       </div>
 
@@ -1092,7 +1092,7 @@
   </section>
 
   <div class="alert alert-info">
-    <strong>Please also report through the managing agent’s normal channel.</strong> This page gives you a clear record to send with your report. It does not replace the managing agent’s process. Privacy: the draft is saved only in this browser on this device; nothing is uploaded. If you email the report, your email app will send it.
+    <strong>Please still report urgent faults through your normal emergency channel.</strong> This survey helps the RMC board map the building’s heating setups and does not replace emergency call-outs. Privacy: the draft is saved only in this browser on this device; nothing is uploaded. If you email the report, your email app will send it.
   </div>
   <div class="plaque">
     <p>Thank you for taking the trouble — a house is kept in good heart by small acts of care.</p>
@@ -1277,7 +1277,7 @@ function populateReport(data) {
   set('date', data.date || todayISO());
   set('residentName', data.residentName || '');
   set('contact', data.contact || '');
-  set('agentEmail', data.agentEmail || '');
+  set('agentEmail', data.agentEmail || 'bvl.info@use.startmail.com');
   set('urgent', data.urgent || 'No');
   set('scope', data.scope || 'Whole flat');
   set('recentWork', data.recentWork || 'No');
@@ -1351,9 +1351,9 @@ function buildSummary() {
   lines.push('Did not force valves: ' + (r.safeNoForce ? 'Yes' : 'No'));
   lines.push('Did not adjust lockshields: ' + (r.safeNoLockshield ? 'Yes' : 'No'));
   lines.push('Did not bleed hot radiator / remove TRV head: ' + (r.safeNoHotBleed ? 'Yes' : 'No'));
-  lines.push('Understands not a replacement for managing agent report: ' + (r.safeUnderstand ? 'Yes' : 'No'));
+  lines.push('Understands this is an RMC survey record, not an emergency report: ' + (r.safeUnderstand ? 'Yes' : 'No'));
   lines.push('');
-  lines.push('This is a resident record, not a diagnosis. Please also report through the managing agent normal channel.');
+  lines.push('This is a resident record, not a diagnosis. Please still report urgent leaks or breakdowns through your normal emergency channel.');
   return lines.join('\n');
 }
 
@@ -1476,14 +1476,14 @@ function fallbackCopy(text) {
 
 function emailReport() {
   const r = collectReport();
-  const email = r.agentEmail;
+  const email = r.agentEmail || "bvl.info@use.startmail.com";
   if (!email) {
-    showStatus('Enter the managing agent email address first, or use Copy summary.');
+    showStatus('Enter a recipient email address first, or use Copy summary.');
     $('agentEmail').focus();
     return;
   }
   const body = getSummaryText();
-  const subject = `Archer House heating/hot water report — Flat ${r.flat || '(not given)'}`;
+  const subject = `[Archer House Heating Survey] Report — Flat ${r.flat || '(not given)'}`;
   if (body.length > 1800) {
     if (!confirm('This report is long. Some email apps truncate long mailto bodies. Continue anyway? (You can also use Copy summary and paste.)')) return;
   }
