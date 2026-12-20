@@ -471,6 +471,19 @@
     margin-top: 8px;
   }
 
+
+  /* ---- Archer House brickwork nameplate crest ---- */
+  .top-inner{ display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:18px; }
+  .top-text{ flex:1 1 320px; }
+  .house-crest{
+    flex:0 0 auto; max-width:115px; width:100%; border-radius:10px;
+    margin-right:42px;
+    border:1px solid rgba(201,162,74,.45);
+    box-shadow:0 10px 24px rgba(0,0,0,.55);
+    display:block;
+  }
+  @media (max-width: 680px){ .house-crest{ max-width:95px; margin-right:0; } }
+
   /* ---- sections ---- */
   section{
     background: linear-gradient(180deg, #111713, #0c110e);
@@ -541,8 +554,14 @@
   .motto{
     font-family: Georgia, serif; font-style: italic; text-align:center;
     color: var(--brass); letter-spacing:.03em;
-    margin: 2px 0 20px; font-size: 14px;
+    margin: 26px 0 28px; font-size: 15px;
   }
+
+
+  /* ---- extra breathing room to reveal tartan backdrop ---- */
+  .alert{ margin: 22px 0; }
+  section{ margin: 34px 0; }
+  .plaque{ margin: 36px 0 18px; }
 
   /* ---- optional closing plaque ---- */
   .plaque{
@@ -569,8 +588,13 @@
 <div class="wrap">
 
   <div class="top">
-    <h1>Radiators and Hot Water — A Practical Guide for Archer House Residents — and a Form You Can Fill In</h1>
-  <div class="sub">See which valve is which on a radiator, work out if your radiators and hot water are functioning properly, and prepare a short report for the Archer House RMC board. Drafts stay on your device until you choose to send them.</div>
+    <div class="top-inner">
+      <div class="top-text">
+        <h1>Radiators and Hot Water — A Practical Guide for Archer House Residents — and a Form You Can Fill In</h1>
+      </div>
+      <img src="images/Archer_House.png" alt="Archer House brickwork nameplate" class="house-crest">
+    </div>
+    <div class="sub" style="margin-top:12px;">See which valve is which on a radiator, work out if your radiators and hot water are functioning properly, and prepare a short report for the Archer House RMC board. Drafts stay on your device until you choose to send them.</div>
   </div>
 
   <p class="motto">A well-kept house is a quiet pleasure.</p>
