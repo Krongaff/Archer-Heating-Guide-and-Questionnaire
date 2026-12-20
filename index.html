@@ -256,6 +256,8 @@
   .cupboard-stage {
     position: relative;
     width: 100%;
+      padding-bottom: 9%;
+    background: #0b0f17;
   }
   .cupboard-stage img {
     display: block;
@@ -302,12 +304,12 @@
   }
      .flow-coil {
     fill: none;
-    stroke: #b91c1c;
-    stroke-width: 4.5;
+    stroke: #e7dcc8;
+    stroke-width: 4;
     stroke-linecap: round;
     stroke-dasharray: 6 8;
     animation: photoFlow 1.8s linear infinite;
-    filter: drop-shadow(0 0 2px #7f1d1d);
+    opacity: 0.55;
   }
   .anno-tag {
     font-family: system-ui, -apple-system, sans-serif;
@@ -339,18 +341,10 @@
     stroke-width: 5;
   }
    .clutter-cover {
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    height: 26%;
-    background: linear-gradient(to bottom,
-      rgba(11, 15, 23, 0) 0%,
-      rgba(11, 15, 23, 0.97) 18%,
-      rgba(11, 15, 23, 1) 100%);
-    display: flex;
-    align-items: flex-end;
-    padding: 16px 20px;
+    position: static;
+    height: auto;
+    background: #0d131f;
+    padding: 12px 14px 4px 14px;
     box-sizing: border-box;
   }
   .clutter-cover .cover-card {
@@ -385,7 +379,7 @@
     right: 0;
     bottom: auto;
     height: auto;
-    aspect-ratio: 1000 / 750;
+    aspect-ratio: 1000 / 840;
   }
 
   /* Let the explanation card sit below the photo instead of over it */
@@ -930,16 +924,25 @@
   <div class="cupboard-stage">
     <img src="images/airing-cupboard.jpg" alt="Airing cupboard pipework showing a Danfoss three-port thermostatic mixing valve (KOVM/VMV body with RAVI head) on the return side of an indirect hot water cylinder">
 
- <svg class="anno-svg" viewBox="0 0 1000 750" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+ <svg class="anno-svg" viewBox="0 0 1000 840" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
   <defs>
     <marker id="arrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
       <path d="M0 1 L10 5 L0 9 Z" fill="#ef4444"/>
+    </marker>
+    <marker id="arrPink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0 1 L10 5 L0 9 Z" fill="#f472b6"/>
     </marker>
     <marker id="arrPurple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
       <path d="M0 1 L10 5 L0 9 Z" fill="#7e22ce"/>
     </marker>
     <marker id="arrAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
       <path d="M0 1 L10 5 L0 9 Z" fill="#f59e0b"/>
+    </marker>
+    <marker id="arrCold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 1 L10 5 L0 9 Z" fill="#38bdf8"/>
+    </marker>
+    <marker id="arrHotDom" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 1 L10 5 L0 9 Z" fill="#fb923c"/>
     </marker>
   </defs>
 
@@ -954,18 +957,19 @@
         d="M 472.1,99 L 479.1,111.7 L 481.2,130.7 L 482.1,182.3"
         marker-end="url(#arrAmber)"/>
 
-  <!-- 3. COIL RETURN: from tank coil return, up and left into A -->
+  <!-- 3. TANK COIL sine wave (behind foreground pipe) -->
+  <path class="flow-coil" fill="none"
+        d="M 768.2,169.0 C 622,185  622,235  710,252 C 798,269  798,319  710,336 C 622,353  622,403  710,420 C 798,437  798,487  718.5,505.1"/>
+
+  <!-- 4. COIL RETURN: from tank coil return, up and left into A -->
   <path class="flow-purple" fill="none"
         d="M 718.5,505.1 L 780.8,567.4 L 828.4,600.7 L 851.0,603.5 L 860.0,592.1 L 864.3,573.8 L 863.9,550.9 L 858.2,517.9 L 852.0,493.2 L 826.1,403.3 L 805.2,346.6 L 791.3,301.7 L 778.0,279.6 L 758.6,262.4 L 738.0,249.7 L 712.3,245.6 L 681.2,244.3 L 637.6,243.9 L 593.6,243.7 L 564.9,243.9"
         marker-end="url(#arrPurple)"/>
 
-  <!-- 4. COMMON RETURN: from AB down, left along bottom pipe, through gate valve, up left riser to  -->
+  <!-- 5. COMMON RETURN: from AB down, left along bottom pipe, through gate valve, up left riser to  -->
   <path class="flow-purple" fill="none"
         d="M 512.5,302.3 L 509.5,367.5 L 508.7,421.0 L 506.8,463.4 L 499.7,486.8 L 487.6,504.7 L 469.7,519.5 L 448.8,528.7 L 422.6,532.5 L 376.3,533.4 L 314.6,531.6 L 216.6,532.5 L 90.9,527.2 L 42.1,525.1 L 30.2,521.0 L 36.2,512.5 L 54.2,503.5 L 77.5,495.9 L 92.3,484.6 L 93.5,454.0 L 94.0,270.2 L 93.9,169.0 L 96.1,40.4 L 94.3,1.0"
         marker-end="url(#arrPurple)"/>
-     <!-- 5. TANK COIL (zigzag, red dotted) -->
-  <path class="flow-coil" fill="none"
-        d="M 768.2,169.0 L 627.5,198.1 L 771.3,214.8 L 634.0,262.8 L 764.5,286.6 L 637.6,313.8 L 772.9,335.8 L 644.1,369.0 L 774.8,387.8 L 649.9,435.3 L 695.7,466.4"/>
   <!-- Valve body outline (subtle) -->
   <rect x="445" y="175" width="125" height="145" rx="8"
         fill="rgba(4,7,6,0.06)" stroke="#f59e0b" stroke-width="2.5" stroke-dasharray="6 4"/>
@@ -974,8 +978,8 @@
   <ellipse cx="415" cy="252" rx="34" ry="24" fill="none" stroke="#f59e0b" stroke-width="3"/>
 
   <!-- Short internal flow hints -->
-  <line x1="486" y1="198" x2="504" y2="292" stroke="#f59e0b" stroke-width="2.5" stroke-dasharray="4 4" opacity="0.7"/>
-  <line x1="556" y1="246" x2="522" y2="292" stroke="#f472b6" stroke-width="2.5" stroke-dasharray="4 4" opacity="0.7"/>
+  <line x1="486" y1="198" x2="504" y2="288" stroke="#f59e0b" stroke-width="2.5" stroke-dasharray="4 4" opacity="0.85" marker-end="url(#arrAmber)"/>
+  <line x1="556" y1="246" x2="522" y2="288" stroke="#f472b6" stroke-width="2.5" stroke-dasharray="4 4" opacity="0.85" marker-end="url(#arrPink)"/>
 
   <!-- Gate valve rings -->
   <circle cx="245" cy="108" r="17" fill="none" stroke="#38bdf8" stroke-width="3"/>
@@ -994,20 +998,36 @@
 
   <text x="495" y="175" class="anno-sub" style="fill:#fde68a;">B: bypass in (from flow tee)</text>
   <text x="580" y="238" class="anno-sub" style="fill:#d8b4fe;">A: coil return in</text>
-  <text x="525" y="332" class="anno-sub" style="fill:#d8b4fe;">AB: common out → return</text>
+  <text x="535" y="332" text-anchor="middle" class="anno-sub" style="fill:#d8b4fe;">AB:<tspan x="535" dy="17">common out</tspan><tspan x="535" dy="17">↓ return</tspan></text>
 
-  <text x="193" y="229" class="anno-tag" font-size="17">thermostat adjustment</text>
-  <text x="896.5" y="268.5" text-anchor="end" class="anno-sub" style="font-size:15px;">capillary → temp. sensor</text>
+  <text x="263" y="260" class="anno-tag" font-size="17">Adjustable<tspan x="263" dy="20">Thermostat</tspan></text>
+  <text x="896.5" y="263" text-anchor="end" class="anno-sub" style="font-size:15px;">capillary ↓<tspan x="896.5" dy="18">temp. sensor</tspan></text>
 
+  <text x="675" y="432" text-anchor="middle" class="anno-sub" style="fill:#e7dcc8; opacity:0.85;">heating ↑ coil<tspan x="675" dy="16">(inside tank)</tspan></text>
   <text x="780" y="540" class="anno-sub">from cylinder coil return</text>
+
+  <!-- 5b. GOLD-RIMMED CALLOUT BOX OVER SHELF CLUTTER -->
+  <rect x="32" y="564" width="736" height="92" rx="9" fill="rgba(11, 15, 23, 0.95)" stroke="#090d14" stroke-width="5"/>
+  <rect x="32" y="564" width="736" height="92" rx="9" fill="none" stroke="#c9a24a" stroke-width="2.5"/>
+  <text x="400" y="588" text-anchor="middle" class="anno-tag" style="fill:#fde68a; font-size:14.5px;">LOW PRESSURE — Why many flats fitted shower pumps (~0.2 bar / ~2m head at tank base):</text>
+  <text x="400" y="611" text-anchor="middle" class="anno-sub" style="fill:#f1f5f9; font-size:14px;">The cold water level is only ~20cm above a showerhead (vs. 1.5–3 bar on modern mains systems).</text>
+  <text x="400" y="634" text-anchor="middle" class="anno-sub" style="fill:#fde68a; font-style:italic; font-size:13.5px;">Fun fact: if you stand on a chair in the shower (not recommended!) without a pump, water flows back INTO the tanks!</text>
+
+  <!-- 6. DOMESTIC COLD & HOT OUTLETS (below shelf & gold box) -->
+  <path fill="none" stroke="#38bdf8" stroke-width="11" stroke-linecap="round" d="M 385,665 L 385,825" marker-end="url(#arrCold)"/>
+  <text x="366" y="758" text-anchor="end" class="anno-sub" style="fill:#7dd3fc;">COLD WATER OUT<tspan x="366" dy="17">to bathroom only</tspan><tspan x="366" dy="17">(~0.2 bar / ~2m head)</tspan></text>
+
+  <path fill="none" stroke="#ef4444" stroke-width="11" stroke-linecap="round" d="M 695,665 L 695,825" marker-end="url(#arrRed)"/>
+  <text x="676" y="758" text-anchor="end" class="anno-sub" style="fill:#fca5a5;">HOT WATER OUT<tspan x="676" dy="17">to bathroom &amp; kitchen</tspan><tspan x="676" dy="17">(~0.2 bar / ~2m head)</tspan></text>
+
   <text x="840" y="90" text-anchor="end" class="anno-sub">to coil supply</text>
 
-  <text x="385" y="455" text-anchor="middle" class="anno-tag" font-size="20">LEFT: cold tank side</text>
-  <text x="745" y="455" text-anchor="middle" class="anno-tag" font-size="20">RIGHT: hot tank side</text>
+  <text x="420" y="39" text-anchor="middle" class="anno-tag" font-size="19" text-decoration="underline">COLD WATER TANK</text>
+  <text x="780" y="39" text-anchor="middle" class="anno-tag" font-size="19" text-decoration="underline">HOT WATER TANK</text>
 </svg>
+  </div>
 
-    <!-- Clutter fade + corrected explanation -->
-    <div class="clutter-cover">
+  <div class="clutter-cover">
       <div class="cover-card">
         <strong>Correct return-side mixing (Danfoss KOVM/VMV + RAVI):</strong>
         flow tees to the coil supply and to <strong>B</strong>; coil return enters <strong>A</strong>;
@@ -1021,13 +1041,14 @@
         Check the cast arrow on the brass body.
       </div>
     </div>
-  </div>
 
   <figcaption class="cupboard-legend">
     <span><i class="leg-dot" style="background:#ef4444;"></i> Primary flow (boiler → coil supply)</span>
     <span><i class="leg-dot" style="background:#a855f7;"></i> Return (coil → A → AB → boiler return)</span>
     <span><i class="leg-dot" style="background:#f59e0b;"></i> Bypass (Flow → B → AB → return, only when tank hot)</span>
     <span><i class="leg-dot" style="background:#f472b6;"></i> Internal selector A/B → AB</span>
+    <span><i class="leg-dot" style="background:#38bdf8;"></i> Domestic cold outlet (~0.2 bar)</span>
+    <span><i class="leg-dot" style="background:#ef4444;"></i> Domestic hot to taps (~0.2 bar)</span>
   </figcaption>
 </figure>
 
@@ -1043,7 +1064,7 @@
   <!-- ===================== SURVEY FORM ===================== -->
   <section id="survey">
     <h2>4. Your report — fill in what you can</h2>
-    <p class="lead">Use “Unknown” freely. A record of uncertainty is still useful. Save the draft as you go; nothing leaves this device until you choose to send it.</p>
+    <p class="lead"><strong>Every flat in Archer House has evolved differently over the decades.</strong> We aren’t looking to police past renovations — we just need an honest map of what’s currently connected so our engineers can balance the communal boiler around what’s actually in the building. Use “Unknown” freely; nothing leaves this device until you choose to send it.</p>
 
     <form id="surveyForm" onsubmit="return false;">
 
@@ -1083,6 +1104,8 @@
               <option>Unknown</option>
             </select>
           </div>
+          <div class="field"><label for="showerPump">Shower or water booster pump fitted?</label><select id="showerPump"><option>No</option><option>Yes — shower pump</option><option>Yes — whole-flat booster pump</option><option>Unknown</option></select></div>
+          <div class="field"><label for="towelRail">Bathroom heated towel rail?</label><select id="towelRail"><option>No</option><option>Yes — with numbered TRV knob</option><option>Yes — plain on/off valve (or no valve)</option><option>Yes — electric only</option><option>Unknown</option></select></div>
         </div>
       </fieldset>
 
@@ -1113,12 +1136,11 @@
           <div class="field"><label for="hwTemp">Temperature feel</label>
             <select id="hwTemp"><option>Normal</option><option>Very hot</option><option>Lukewarm</option><option>Unknown</option></select>
           </div>
-          <div class="field"><label for="hwOverflow">Water running outside?</label>
-            <select id="hwOverflow"><option>No</option><option>Yes</option><option>Unknown</option></select>
-          </div>
-          <div class="field"><label for="hwNoise">Noise from hot water?</label>
-            <select id="hwNoise"><option>No</option><option>Yes</option><option>Unknown</option></select>
-          </div>
+          <div class="field"><label for="hwOverflow">Overflows or trickling water?</label><select id="hwOverflow"><option>No</option><option>Yes — dripping outside overflow pipe</option><option>Yes — trickling sound inside airing cupboard tank</option><option>Unknown</option></select></div>
+          <div class="field"><label for="hwNoise">Noise from hot water?</label><select id="hwNoise"><option>No</option><option>Yes</option><option>Unknown</option></select></div>
+          <div class="field"><label for="tankInsulation">Tank / cylinder insulation</label><select id="tankInsulation"><option>Original Elson casing intact</option><option>Modern cylinder with foam jacket</option><option>Loose red/yellow lagging jacket</option><option>Bare copper / uninsulated</option><option>Unknown</option></select></div>
+          <div class="field"><label for="immersionHeater">Electric immersion heater</label><select id="immersionHeater"><option>Not fitted / disconnected</option><option>Fitted — never used</option><option>Fitted — used occasionally to boost hot water</option><option>Unknown</option></select></div>
+          <div class="field"><label for="trvGroupBuy">Interested in a discounted RMC group-buy to fit TRVs?</label><select id="trvGroupBuy"><option>Yes — keep me posted (no obligation)</option><option>No thanks — already have CRVs</option><option>Not interested at the moment</option></select></div>
         </div>
 
         <div class="grid-3" style="margin-top:8px;">
@@ -1327,7 +1349,7 @@ function collectReport() {
     urgent: val('urgent'),
     scope: val('scope'),
     recentWork: val('recentWork'),
-    tankType: val('tankType'),
+    tankType: val('tankType'), showerPump: val('showerPump'), towelRail: val('towelRail'),
     radiators,
     hwBath: val('hwBath'),
     hwBasin: val('hwBasin'),
@@ -1338,7 +1360,7 @@ function collectReport() {
     hwTempBasin: val('hwTempBasin'),
     hwTempKitchen: val('hwTempKitchen'),
     hwOverflow: val('hwOverflow'),
-    hwNoise: val('hwNoise'),
+    hwNoise: val('hwNoise'), tankInsulation: val('tankInsulation'), immersionHeater: val('immersionHeater'), trvGroupBuy: val('trvGroupBuy'),
     hwNotes: val('hwNotes'),
     safeNoForce: chk('safeNoForce'),
     safeNoLockshield: chk('safeNoLockshield'),
@@ -1358,7 +1380,7 @@ function populateReport(data) {
   set('urgent', data.urgent || 'No');
   set('scope', data.scope || 'Whole flat');
   set('recentWork', data.recentWork || 'No');
-  set('tankType', data.tankType || 'Unknown');
+  set('tankType', data.tankType || 'Unknown'); set('showerPump', data.showerPump || 'No'); set('towelRail', data.towelRail || 'No');
 
   set('hwBath', data.hwBath || 'Yes');
   set('hwBasin', data.hwBasin || 'Yes');
@@ -1369,7 +1391,7 @@ function populateReport(data) {
   set('hwTempBasin', data.hwTempBasin || '');
   set('hwTempKitchen', data.hwTempKitchen || '');
   set('hwOverflow', data.hwOverflow || 'No');
-  set('hwNoise', data.hwNoise || 'No');
+  set('hwNoise', data.hwNoise || 'No'); set('tankInsulation', data.tankInsulation || 'Unknown'); set('immersionHeater', data.immersionHeater || 'Unknown'); set('trvGroupBuy', data.trvGroupBuy || 'Yes — keep me posted (no obligation)');
   set('hwNotes', data.hwNotes || '');
 
   $('safeNoForce').checked = !!data.safeNoForce;
@@ -1394,7 +1416,7 @@ function buildSummary() {
   lines.push('Urgent / vulnerable: ' + r.urgent);
   lines.push('Scope: ' + r.scope);
   lines.push('Recent work: ' + r.recentWork);
-  lines.push('Tank type: ' + r.tankType);
+  lines.push('Tank type: ' + r.tankType); lines.push('Shower / booster pump: ' + r.showerPump); lines.push('Bathroom towel rail: ' + r.towelRail);
   lines.push('');
 
   lines.push('RADIATORS (' + r.radiators.length + '):');
@@ -1420,7 +1442,7 @@ function buildSummary() {
   lines.push('Temperature feel: ' + r.hwTemp);
   lines.push('Temperature readings — Bath: ' + (r.hwTempBath || '—') + '°C; Basin: ' + (r.hwTempBasin || '—') + '°C; Kitchen: ' + (r.hwTempKitchen || '—') + '°C');
   lines.push('Overflow outside: ' + r.hwOverflow);
-  lines.push('Noise: ' + r.hwNoise);
+  lines.push('Noise: ' + r.hwNoise); lines.push('Tank insulation: ' + r.tankInsulation); lines.push('Immersion heater: ' + r.immersionHeater); lines.push('TRV group-buy interest: ' + r.trvGroupBuy);
   if (r.hwNotes) lines.push('Hot water notes: ' + r.hwNotes);
   lines.push('');
 
@@ -1500,20 +1522,20 @@ function csvEscape(v) {
 function downloadCSV() {
   const r = collectReport();
   const header = [
-    'Flat','Date','Resident','Contact','Urgent','Scope','RecentWork','TankType',
+    'Flat','Date','Resident','Contact','Urgent','Scope','RecentWork','TankType','ShowerPump','TowelRail',
     'Room','Side','ValveA','ValveB','TRVSetting','TRVMoves','HeatPattern','RadNotes',
     'HotWaterBath','HotWaterBasin','HotWaterKitchen','RunsOutQuickly','HotWaterTempFeel',
-    'TempBathC','TempBasinC','TempKitchenC','OverflowOutside','HotWaterNoise','HotWaterNotes',
+    'TempBathC','TempBasinC','TempKitchenC','OverflowOutside','HotWaterNoise','TankInsulation','ImmersionHeater','TRVGroupBuy','HotWaterNotes',
     'SafeNoForce','SafeNoLockshield','SafeNoHotBleed','SafeUnderstand'
   ];
   const rows = [];
   const rads = r.radiators.length ? r.radiators : [{}];
   rads.forEach(rad => {
     rows.push([
-      r.flat, r.date, r.residentName, r.contact, r.urgent, r.scope, r.recentWork, r.tankType,
+      r.flat, r.date, r.residentName, r.contact, r.urgent, r.scope, r.recentWork, r.tankType, r.showerPump, r.towelRail,
       rad.room || '', rad.side || '', rad.valveA || '', rad.valveB || '', rad.trvSetting || '', rad.trvMoves || '', rad.heat || '', rad.notes || '',
       r.hwBath, r.hwBasin, r.hwKitchen, r.hwRunsOut, r.hwTemp, r.hwTempBath || '', r.hwTempBasin || '', r.hwTempKitchen || '',
-      r.hwOverflow, r.hwNoise, r.hwNotes,
+      r.hwOverflow, r.hwNoise, r.tankInsulation, r.immersionHeater, r.trvGroupBuy, r.hwNotes,
       r.safeNoForce ? 'Yes' : 'No',
       r.safeNoLockshield ? 'Yes' : 'No',
       r.safeNoHotBleed ? 'Yes' : 'No',
@@ -1566,7 +1588,7 @@ function emailReport() {
   }
   const url = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   window.location.href = url;
-  showStatus('Opening your email app with the report. Please check it before sending.');
+  showStatus('Opening your email app — please attach any airing-cupboard or valve photos before sending!');
 }
 
 /* =========================================================
