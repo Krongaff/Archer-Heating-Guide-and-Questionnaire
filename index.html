@@ -582,6 +582,35 @@
   }
 }
 
+
+  /* ---- crest as tartan dial (added by apply_tartan_dial.py) ---- */
+  .crest-wrap{
+    flex: 0 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    margin-right: 42px;
+  }
+  .house-crest-btn{
+    padding: 0; margin: 0; background: none; border: none;
+    cursor: pointer; display: block; border-radius: 10px; line-height: 0;
+    transition: transform .2s ease, filter .2s ease;
+  }
+  .house-crest-btn:hover{ transform: translateY(-2px); filter: brightness(1.08); }
+  .house-crest-btn:focus-visible{ outline: 2px solid #c9a24a; outline-offset: 3px; }
+  .house-crest-btn .house-crest{ margin-right: 0; flex: none; }
+  .crest-hint{
+    font-family: Georgia, "Iowan Old Style", serif;
+    font-style: italic; font-size: 11px; color: #c9a24a;
+    text-align: center; max-width: 130px; min-height: 1.3em; line-height: 1.3;
+    opacity: .85;
+  }
+  @media (max-width: 680px){
+    .crest-wrap{ margin-right: 0; }
+    .crest-hint{ font-size: 10px; }
+  }
+
 </style>
 </head>
 <body>
@@ -592,7 +621,13 @@
       <div class="top-text">
         <h1>Radiators and Hot Water — A Practical Guide for Archer House Residents — and a Form You Can Fill In</h1>
       </div>
-      <img src="images/Archer_House.png" alt="Archer House brickwork nameplate" class="house-crest">
+      <div class="crest-wrap">
+        <button type="button" class="house-crest-btn" id="crestBtn"
+                aria-label="Change tartan — click again and again to reveal the building's story">
+          <img src="images/Archer_House.png" alt="Archer House brickwork nameplate" class="house-crest">
+        </button>
+        <div class="crest-hint" id="crestHint" aria-live="polite"></div>
+      </div>
     </div>
     <div class="sub" style="margin-top:12px;">See which valve is which on a radiator, work out if your radiators and hot water are functioning properly, and prepare a short report for the Archer House RMC board. Drafts stay on your device until you choose to send them.</div>
   </div>
@@ -1539,6 +1574,70 @@ function emailReport() {
     if (!summaryDirty) $('summaryBox').value = buildSummary();
   });
 })();
+
+/* =========================================================
+   TARTAN DIAL — the crest cycles four tartans, then opens the story
+   ========================================================= */
+(function tartanCrest(){
+  const tartans = [
+    { name: 'Pine & Wine',  base: [30,58,47],  black: [13,16,15], accent: [109,27,36] },
+    { name: 'Navy & Brass', base: [22,40,68],  black: [8,10,14],  accent: [200,160,90] },
+    { name: 'Crimson',      base: [45,25,25],  black: [12,10,10], accent: [150,60,40] },
+    { name: 'Moss & Gold',  base: [28,42,30],  black: [10,12,10], accent: [180,140,60] }
+  ];
+
+  function tartanUrl(t){
+    const b = 'rgb(' + t.base.join(',') + ')';
+    const k = 'rgb(' + t.black.join(',') + ')';
+    const a = 'rgb(' + t.accent.join(',') + ')';
+    const sett = [[b,48],[k,8],[b,8],[a,8],[b,8],[k,8],[b,48]];
+    const W = 136;
+    let warp = '', x = 0;
+    for (const [c, w] of sett) { warp += "<rect x='" + x + "' width='" + w + "' height='" + W + "' fill='" + c + "'/>"; x += w; }
+    let weft = '', y = 0;
+    for (const [c, h] of sett) { weft += "<rect y='" + y + "' width='" + W + "' height='" + h + "' fill='" + c + "'/>"; y += h; }
+    const svg =
+      "<svg xmlns='http://www.w3.org/2000/svg' width='" + W + "' height='" + W + "' viewBox='0 0 " + W + " " + W + "'>" +
+      "<defs><pattern id='p' width='" + W + "' height='" + W + "' patternUnits='userSpaceOnUse'>" +
+      warp + "<g fill-opacity='.5'>" + weft + "</g>" +
+      "<path d='M0 0L" + W + " " + W + "M-" + (W/2) + " " + (W/2) + "L" + (W/2) + " " + (W*1.5) + "M" + (W/2) + " -" + (W/2) + "L" + (W*1.5) + " " + (W/2) + "' stroke='rgb(0,0,0)' stroke-opacity='.12' stroke-width='1'/>" +
+      "</pattern></defs><rect width='100%' height='100%' fill='url(#p)'/></svg>";
+    return 'url("data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg) + '")';
+  }
+
+  const urls = tartans.map(tartanUrl);
+  const btn  = document.getElementById('crestBtn');
+  const hint = document.getElementById('crestHint');
+  if (!btn) return;
+
+  let idx = 0;      // 0 = Pine & Wine (matches the CSS default)
+  let clicks = 0;
+  let done = false;
+
+  btn.addEventListener('click', function(){
+    if (done) return;
+    clicks++;
+    idx = (idx + 1) % urls.length;
+    document.documentElement.style.setProperty('--tartan', urls[idx]);
+
+    if (clicks >= 5) {
+      done = true;
+      hint.textContent = 'Opening the story…';
+      btn.disabled = true;
+      setTimeout(function(){ window.location.href = 'history.html'; }, 700);
+      return;
+    }
+
+    const num = idx + 1;
+    const name = tartans[idx].name;
+    if (clicks < 4) {
+      hint.textContent = 'Tartan ' + num + ' of 4 — ' + name;
+    } else if (clicks === 4) {
+      hint.textContent = 'Tartan ' + num + ' of 4 — one more click opens the story';
+    }
+  });
+})();
+
 </script>
 </body>
 </html>
