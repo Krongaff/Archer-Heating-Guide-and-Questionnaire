@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Archer House — a short history, and why the heating matters</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #0b0f17; color: #e2e8f0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; line-height: 1.55; padding: 18px 14px 60px; display: flex; flex-direction: column; align-items: center; }
+  .wrap { max-width: 1080px; width: 100%; }
+  .top { margin-bottom: 16px; }
+  h1 { font-size: 21px; line-height: 1.25; color: #fff; letter-spacing: -0.2px; }
+  .sub { font-size: 13px; color: #94a3b8; margin-top: 4px; max-width: 780px; }
+
+  @media screen {
+    :root{
+      --parlour-bg:#080c0a;
+      --parlour-line:#232a25;
+      --parlour-ink:#f4eee0;
+      --parlour-dim:#bdb6a6;
+      --brass:#c9a24a;
+      --amber:#f59e0b;
+      --blue:#38bdf8;
+      --tartan: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='136' height='136' viewBox='0 0 136 136'><defs><pattern id='p' width='136' height='136' patternUnits='userSpaceOnUse'><rect width='48' height='136' fill='rgb(30,58,47)'/><rect x='48' width='8' height='136' fill='rgb(13,16,15)'/><rect x='56' width='8' height='136' fill='rgb(30,58,47)'/><rect x='64' width='8' height='136' fill='rgb(109,27,36)'/><rect x='72' width='8' height='136' fill='rgb(30,58,47)'/><rect x='80' width='8' height='136' fill='rgb(13,16,15)'/><rect x='88' width='48' height='136' fill='rgb(30,58,47)'/><g fill-opacity='.5'><rect width='136' height='48' fill='rgb(30,58,47)'/><rect y='48' width='136' height='8' fill='rgb(13,16,15)'/><rect y='56' width='136' height='8' fill='rgb(30,58,47)'/><rect y='64' width='136' height='8' fill='rgb(109,27,36)'/><rect y='72' width='136' height='8' fill='rgb(30,58,47)'/><rect y='80' width='136' height='8' fill='rgb(13,16,15)'/><rect y='88' width='136' height='48' fill='rgb(30,58,47)'/></g><path d='M0 0L136 136M-68 68L68 204M68 -68L204 68' stroke='rgb(0,0,0)' stroke-opacity='.12' stroke-width='1'/></pattern></defs><rect width='100%' height='100%' fill='url(%23p)'/></svg>");
+    }
+    body { background-color: var(--parlour-bg); background-image: radial-gradient(1100px 520px at 50% -8%, rgba(201,162,74,.09), transparent 62%), var(--tartan); background-size: auto, 136px 136px; color: var(--parlour-ink); }
+
+    .top { position: relative; padding: 30px 28px 24px; margin: 6px 0 22px; border: 1px solid var(--parlour-line); border-radius: 16px; background-image: linear-gradient(180deg, rgba(6,10,8,.78), rgba(6,10,8,.90)), var(--tartan); background-size: auto, 136px 136px; box-shadow: 0 22px 48px rgba(0,0,0,.5), inset 0 0 0 1px rgba(201,162,74,.10); overflow: hidden; }
+    .top::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 7px; background-image: var(--tartan); background-size: 68px 68px; box-shadow: 0 1px 0 rgba(0,0,0,.6); }
+    .top h1 { font-family: Georgia, "Iowan Old Style", "Palatino Linotype", "Book Antiqua", serif; font-size: 27px; line-height: 1.24; font-weight: 700; letter-spacing: .2px; color: #fbf5e6; text-wrap: balance; }
+    .top h1::before { content: "ARCHER HOUSE · ST JOHN'S ESTATE · SW11"; display: block; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 10.5px; font-weight: 700; letter-spacing: .24em; color: var(--brass); margin-bottom: 10px; }
+    .sub { font-family: Georgia, serif; font-size: 14.5px; color: #cdc6b6; max-width: 72ch; margin-top: 8px; }
+
+    .top-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px; }
+    .top-text { flex: 1 1 320px; }
+    .house-crest { flex: 0 0 auto; max-width: 115px; width: 100%; border-radius: 10px; border: 1px solid rgba(201,162,74,.45); box-shadow: 0 10px 24px rgba(0,0,0,.55); display: block; }
+    .house-crest-link { display: block; line-height: 0; border-radius: 10px; transition: transform .2s, filter .2s; }
+    .house-crest-link:hover { transform: translateY(-2px); filter: brightness(1.08); }
+    .house-crest-link:focus-visible { outline: 2px solid var(--brass); outline-offset: 3px; }
+
+    .motto { font-family: Georgia, serif; font-style: italic; text-align: center; color: var(--brass); letter-spacing: .03em; margin: 26px 0 28px; font-size: 15px; }
+
+    .alert { border-radius: 10px; padding: 12px 15px; margin: 22px 0; font-size: 13px; line-height: 1.55; }
+    .alert-info { background: #0e1411; border: 1px solid #243029; border-left: 4px solid var(--brass); color: #d8d2c2; }
+    .alert strong { color: #fff; }
+
+    section { background: linear-gradient(180deg, #111713, #0c110e); border: 1px solid var(--parlour-line); border-radius: 12px; padding: 18px 20px; margin: 34px 0; box-shadow: 0 12px 30px rgba(0,0,0,.35); }
+    section h2 { font-family: Georgia, serif; font-size: 20px; letter-spacing: .2px; color: #faf3e3; padding-bottom: 10px; border-bottom: 1px solid rgba(201,162,74,.22); margin-bottom: 12px; }
+    section p { font-size: 13.5px; color: #cbd5e1; margin-bottom: 10px; }
+    section p:last-child { margin-bottom: 0; }
+    section h3 { font-family: Georgia, serif; font-size: 15px; color: #f6eedc; margin: 14px 0 6px; }
+    .lead { font-size: 13px; color: var(--parlour-dim); margin-bottom: 14px; }
+    .small { font-size: 12px; color: #a9a392; margin-top: 6px; }
+
+    .card { background: linear-gradient(180deg, #101612, #0d1210); border: 1px solid #1e293b; border-left: 4px solid var(--blue); border-radius: 10px; padding: 14px 15px; }
+    .card p { font-size: 13px; color: #d8d2c2; margin: 0; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin-top: 12px; }
+
+    .btn { padding: 10px 16px; border: 1px solid #2f7a55; border-radius: 8px; background: #1e4d38; color: #f0fbf4; cursor: pointer; font-weight: 600; font-size: 13px; font-family: inherit; text-decoration: none; display: inline-block; transition: 0.15s; }
+    .btn:hover { background: #276249; }
+    .back-row { text-align: center; margin: 30px 0 8px; }
+
+    .plaque { margin: 36px 0 18px; padding: 22px 24px; text-align: center; border: 1px solid var(--parlour-line); border-radius: 14px; background-image: linear-gradient(180deg, rgba(6,10,8,.85), rgba(6,10,8,.92)), var(--tartan); background-size: auto, 136px 136px; }
+    .plaque p { margin: 0; font-family: Georgia, serif; font-style: italic; color: #e7dcc2; font-size: 14px; }
+    .plaque small { display: block; margin-top: 8px; color: #9a937f; font-size: 11.5px; letter-spacing: .08em; }
+
+    @media (max-width: 680px){
+      .top { padding: 22px 16px 18px; }
+      .top h1 { font-size: 21px; }
+      .top h1::before { font-size: 9.5px; letter-spacing: .18em; }
+      .house-crest { max-width: 95px; }
+    }
+  }
+
+  @media print {
+    body { background: #fff; color: #000; padding: 0; }
+    .top { background: #fff; border-color: #999; }
+    .top::before { display: none; }
+    section, .card { background: #fff; border-color: #999; color: #000; }
+    h1, h2, h3 { color: #000; }
+    .lead, .sub, .small { color: #333; }
+    .alert { border-color: #999; color: #000; background: #fff; }
+    .plaque, .motto, .btn { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="top">
+    <div class="top-inner">
+      <div class="top-text">
+        <h1>Archer House — a short history, and why the heating matters</h1>
+      </div>
+      <a href="index.html" class="house-crest-link" aria-label="Back to the survey">
+        <img src="images/Archer_House.png" alt="Archer House" class="house-crest">
+      </a>
+    </div>
+    <div class="sub" style="margin-top:12px;">Forty-five years of a good idea, and the small job of keeping it going.</div>
+  </div>
+
+  <p class="motto">A well-kept house is a quiet pleasure.</p>
+
+  <div class="alert alert-info">
+    <strong>You found the story.</strong> This page explains what Archer House is, what its heating and hot water system was built to do, what has changed since, and what the RMC is asking residents to help with. There is a link back to the survey at the bottom.
+  </div>
+
+  <section>
+    <h2>1. The building</h2>
+    <p>Archer House stands on the St John's Estate at Vicarage Crescent, SW11, part of the Battersea Village Estate. It was built in <strong>1981</strong> by <strong>Regalian Properties Limited</strong>. The drawings in the building's archive were signed at 44 Grosvenor Hill, London W1, in May of that year, at a scale of 1:200.</p>
+    <p>Five floors — Ground to Fourth — arranged around a paved courtyard. There are <strong>96 flats</strong>, numbered 1 to 89 with a handful of sub-numbered units (1A, 11A, 25A, 25B, 38A, 38B, 38C and so on). Four wings wrap the courtyard: North, East, South and West. The courtyard has trees — false acacia (<em>Robinia pseudoacacia</em>), which flower white in late May.</p>
+    <p>Top-floor flats sit partly in the roof, some as duplexes. The roofspaces above them carry the plant for the building: water tanks, distribution pipework, isolating valves. From there the risers drop down through the building to every flat.</p>
+  </section>
+
+  <section>
+    <h2>2. How the heating and hot water was designed to work</h2>
+    <p>It was a good design for its time — gravity-fed, vertically distributed, and quietly sensible.</p>
+    <p>Each flat had its own <strong>cold water cistern</strong> and its own <strong>hot water tank</strong> in the airing cupboard. The original tanks were rectangular <em>Elson-style</em> units of about 11 gallons (50 litres), with a small cistern sitting in a compartment on top.</p>
+    <p>Heating for hot water came from a <strong>communal boiler</strong>. Primary water at around 65–70&deg;C circulated through risers in the roofspace and down to each flat's cylinder coil. A <strong>wax-element thermostatic valve</strong> beside the cylinder sensed the tank temperature and progressively bypassed the coil when the tank was hot enough. Continuously variable — not a switch.</p>
+    <p>Radiators were fed by the same communal system, through branch pipes off the risers. Each radiator had a <strong>lockshield valve</strong> (a balancing valve, set once) and, in most flats, a plain <strong>manual wheel valve</strong> at the other end. Later replacements added <strong>TRVs</strong> — the numbered knobs — in some flats.</p>
+    <p>The roofspace carries <strong>five service spines</strong>: CH flow, CH return, DHW flow, DHW return, cold main. Valves on those spines let a plumber isolate a single flat or branch — in principle without disturbing neighbours.</p>
+  </section>
+
+  <section>
+    <h2>3. What has changed since 1981</h2>
+    <p>Over forty-five years the building has been altered in ways that nobody wrote down in one place.</p>
+    <ul style="margin: 0 0 10px 20px; font-size: 13.5px; color: #cbd5e1;">
+      <li>The plant has been through changes. We believe the boilers have been replaced at least once — and, to be confirmed from plant records, that the current primary feed runs cooler than the original design: around <strong>55&deg;C</strong> rather than 65–70&deg;C.</li>
+      <li>That is consistent with modern condensing boilers and heat-network operating temperatures, which run cooler for efficiency. It is the right direction for the plant.</li>
+      <li>But the flat side was not adjusted to compensate. A tank designed for 70&deg;C cannot reach 60&deg;C on a 55&deg;C feed. Usable hot water is roughly <strong>28% less</strong>, and the wax valve may never reach its setpoint — so primary water keeps circulating through the coil.</li>
+      <li>There is no thermostatic blending valve. Hot taps deliver at stored temperature — a scald risk, especially for children and vulnerable adults.</li>
+      <li>The roofspace valves are not labelled. In an emergency, nobody can tell which valve does what.</li>
+      <li>Some flats have upgraded their tanks — replacement cylinders, unvented mains-pressure units, or wall-mounted heat interface units (HIUs). Some still have the originals. Nobody has a joined-up record.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>4. Why it matters now</h2>
+    <div class="grid-2">
+      <div class="card" style="border-left-color: #ef4444;">
+        <h3 style="margin-top:0;">Legionella control</h3>
+        <p>Stored hot water should be kept at 60&deg;C or above. A tank that cannot reach 60&deg;C is a compliance gap regardless of whether anyone has been ill.</p>
+      </div>
+      <div class="card" style="border-left-color: #f59e0b;">
+        <h3 style="margin-top:0;">Heat network regulation</h3>
+        <p>The Heat Network Technical Assurance Scheme (HNTAS), under the Energy Act 2023, is bringing a documentation regime for communal heat networks: duty-holder responsibilities, asset records, assessments. Whether or not it applies to a building of this size today, the documentation it expects is exactly what the building does not currently have.</p>
+      </div>
+      <div class="card" style="border-left-color: #38bdf8;">
+        <h3 style="margin-top:0;">Asset record</h3>
+        <p>The building needs a baseline: what is in each flat, what is original, what has been altered, what temperatures the plant and tanks actually run at. Without that, decisions are guesses.</p>
+      </div>
+      <div class="card" style="border-left-color: #10b981;">
+        <h3 style="margin-top:0;">Direction of travel</h3>
+        <p>On-demand hot water — an HIU in place of a stored tank — is the standard for new heat networks. It removes the stored-water-and-temperature problem at source. It depends on the network running hot enough, and on individual metering being practical.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>5. What the RMC is asking residents to help with</h2>
+    <p><strong>Fill in the survey</strong> on the main page. It is short, it can be filled in on a phone while walking round the flat, and every question has an &ldquo;Unknown&rdquo; option — a record of uncertainty is still useful.</p>
+    <p><strong>Photographs of airing cupboards</strong> are welcome: tank type, valve type, pipe arrangement. If some of the original wax valves were plumbed incorrectly at some point, we will only find that out by looking at a few dozen cupboards.</p>
+    <p><strong>Roofspace valve survey.</strong> The RMC would like to commission a proper survey of the eighteen roofspaces, tagging the isolating valves with a consistent scheme, so a plumber can isolate a single branch quickly in an emergency.</p>
+    <p><strong>Static valves at branch level.</strong> Fitting isolating valves at the flat branches, so a flat's heating and hot water can be shut off at branch level without affecting neighbours.</p>
+    <p><strong>A dated record.</strong> Everything collected is dated and kept with the building, so the next person does not have to start again.</p>
+  </section>
+
+  <section>
+    <h2>6. What the survey is — and what it is not</h2>
+    <p>It is an <strong>estate-wide record</strong>: residents' own observations, collected under one set of questions so they can be compared.</p>
+    <p>It is <strong>not a diagnosis</strong>, and <strong>not an emergency channel</strong>. Leaks, no heat, no hot water, a smell of gas — report those straight away through your normal repair line or the National Gas Emergency Service (0800 111 999).</p>
+    <p>Your draft stays on your device until you choose to send it. Reports go to the RMC survey alias so the board can see the pattern across the building, not just one flat's story.</p>
+  </section>
+
+  <div class="back-row">
+    <a href="index.html" class="btn">← Back to the survey</a>
+  </div>
+
+  <div class="plaque">
+    <p>Thank you for taking the trouble — a house is kept in good heart by small acts of care.</p>
+    <small>ARCHER HOUSE · RESIDENTS' HEATING &amp; HOT WATER RECORD</small>
+  </div>
+
+</div>
+</body>
+</html>
