@@ -1196,6 +1196,14 @@
           </div>
           <div class="field"><label for="showerPump">Shower or water booster pump fitted?</label><select id="showerPump"><option>No</option><option>Yes — shower pump</option><option>Yes — whole-flat booster pump</option><option>Unknown</option></select></div>
           <div class="field"><label for="towelRail">Bathroom heated towel rail?</label><select id="towelRail"><option>No</option><option>Yes — with numbered TRV knob</option><option>Yes — plain on/off valve (or no valve)</option><option>Yes — electric only</option><option>Unknown</option></select></div>
+          <div class="field"><label for="partyWallPipes">Main heating pipe entry &amp; bathroom radiator</label>
+            <select id="partyWallPipes">
+              <option>Pipes drop from ceiling / standard — all rooms behave the same</option>
+              <option>Pipes enter via party wall from next door — bathroom radiator still warm, other rooms cold</option>
+              <option>Pipes enter via party wall from next door — all radiators cold</option>
+              <option>Not sure / need to check</option>
+            </select>
+          </div>
         </div>
       </fieldset>
 
@@ -1211,14 +1219,8 @@
       <fieldset>
         <legend>Hot water checks</legend>
         <div class="grid-3">
-          <div class="field"><label for="hwBath">Hot water at bath</label>
-            <select id="hwBath"><option>Yes</option><option>No</option><option>Partial / intermittent</option><option>Unknown</option></select>
-          </div>
-          <div class="field"><label for="hwBasin">Hot water at basin</label>
-            <select id="hwBasin"><option>Yes</option><option>No</option><option>Partial / intermittent</option><option>Unknown</option></select>
-          </div>
-          <div class="field"><label for="hwKitchen">Hot water at kitchen</label>
-            <select id="hwKitchen"><option>Yes</option><option>No</option><option>Partial / intermittent</option><option>Unknown</option></select>
+          <div class="field"><label for="hwTap">Hot water at your hot tap</label>
+            <select id="hwTap"><option>Yes</option><option>No</option><option>Partial / intermittent</option><option>Unknown</option></select>
           </div>
           <div class="field"><label for="hwRunsOut">Runs out quickly?</label>
             <select id="hwRunsOut"><option>No</option><option>Yes — runs out quickly</option><option>Unknown</option></select>
@@ -1226,20 +1228,16 @@
           <div class="field"><label for="hwTemp">Temperature feel</label>
             <select id="hwTemp"><option>Normal</option><option>Very hot</option><option>Lukewarm</option><option>Unknown</option></select>
           </div>
+          <div class="field"><label for="hwTempC">Hot water temperature (°C, optional)</label><input type="text" id="hwTempC" placeholder="e.g. 52"></div>
           <div class="field"><label for="hwOverflow">Overflows or trickling water?</label><select id="hwOverflow"><option>No</option><option>Yes — dripping outside overflow pipe</option><option>Yes — trickling sound inside airing cupboard tank</option><option>Unknown</option></select></div>
           <div class="field"><label for="hwNoise">Noise from hot water?</label><select id="hwNoise"><option>No</option><option>Yes</option><option>Unknown</option></select></div>
           <div class="field"><label for="tankInsulation">Tank / cylinder insulation</label><select id="tankInsulation"><option>Original Elson casing intact</option><option>Modern cylinder with foam jacket</option><option>Loose red/yellow lagging jacket</option><option>Bare copper / uninsulated</option><option>Unknown</option></select></div>
           <div class="field"><label for="immersionHeater">Electric immersion heater</label><select id="immersionHeater"><option>Not fitted / disconnected</option><option>Fitted — never used</option><option>Fitted — used occasionally to boost hot water</option><option>Unknown</option></select></div>
-          <div class="field"><label for="trvGroupBuy">Interested in a discounted RMC group-buy to fit TRVs?</label><select id="trvGroupBuy"><option>Yes — keep me posted (no obligation)</option><option>No thanks — already have CRVs</option><option>Not interested at the moment</option></select></div>
+          <div class="field"><label for="trvGroupBuy">Interested in a discounted RMC group-buy to fit TRVs?</label><select id="trvGroupBuy"><option>Yes — keep me posted (no obligation)</option><option>No thanks — already have TRVs</option><option>Not interested at the moment</option></select></div>
         </div>
+        <p class="hint" style="margin-top: 6px;">You only need to check one hot tap — if it’s a mixer tap, turn it all the way to the hot side first.</p>
 
-        <div class="grid-3" style="margin-top:8px;">
-          <div class="field"><label for="hwTempBath">Bath hot water temperature (°C)</label><input type="text" id="hwTempBath" placeholder="e.g. 52"></div>
-          <div class="field"><label for="hwTempBasin">Basin hot water temperature (°C)</label><input type="text" id="hwTempBasin" placeholder="e.g. 51"></div>
-          <div class="field"><label for="hwTempKitchen">Kitchen hot water temperature (°C)</label><input type="text" id="hwTempKitchen" placeholder="e.g. 53"></div>
-        </div>
-
-        <div class="field"><label for="hwNotes">Hot water notes</label><textarea id="hwNotes" placeholder="e.g. runs out after one bath; very hot at bath; overflow outside since Tuesday"></textarea></div>
+        <div class="field" style="margin-top: 8px;"><label for="hwNotes">Hot water notes</label><textarea id="hwNotes" placeholder="e.g. runs out after one bath; very hot at bath; overflow outside since Tuesday"></textarea></div>
       </fieldset>
 
       <fieldset>
@@ -1252,9 +1250,21 @@
 
       <fieldset>
         <legend>Finally — which flat?</legend>
-        <div class="field">
-          <label for="flat">Flat number</label>
-          <input type="text" id="flat" placeholder="e.g. 72">
+        <div class="grid-2">
+          <div class="field">
+            <label for="flat">Flat number</label>
+            <input type="text" id="flat" placeholder="e.g. 72">
+          </div>
+          <div class="field">
+            <label for="floor">Floor</label>
+            <select id="floor">
+              <option>Ground floor</option>
+              <option>1st floor</option>
+              <option>2nd floor</option>
+              <option>3rd floor</option>
+              <option>4th floor</option>
+            </select>
+          </div>
         </div>
       </fieldset>
 
@@ -1432,6 +1442,7 @@ function collectReport() {
 
   return {
     flat: val('flat'),
+    floor: val('floor'),
     date: val('date'),
     residentName: val('residentName'),
     contact: val('contact'),
@@ -1439,16 +1450,12 @@ function collectReport() {
     urgent: val('urgent'),
     scope: val('scope'),
     recentWork: val('recentWork'),
-    tankType: val('tankType'), showerPump: val('showerPump'), towelRail: val('towelRail'),
+    tankType: val('tankType'), showerPump: val('showerPump'), towelRail: val('towelRail'), partyWallPipes: val('partyWallPipes'),
     radiators,
-    hwBath: val('hwBath'),
-    hwBasin: val('hwBasin'),
-    hwKitchen: val('hwKitchen'),
+    hwTap: val('hwTap'),
     hwRunsOut: val('hwRunsOut'),
     hwTemp: val('hwTemp'),
-    hwTempBath: val('hwTempBath'),
-    hwTempBasin: val('hwTempBasin'),
-    hwTempKitchen: val('hwTempKitchen'),
+    hwTempC: val('hwTempC'),
     hwOverflow: val('hwOverflow'),
     hwNoise: val('hwNoise'), tankInsulation: val('tankInsulation'), immersionHeater: val('immersionHeater'), trvGroupBuy: val('trvGroupBuy'),
     hwNotes: val('hwNotes'),
@@ -1463,6 +1470,7 @@ function populateReport(data) {
   if (!data) return;
   const set = (id, v) => { const el = $(id); if (el && v != null) el.value = v; };
   set('flat', data.flat || '');
+  set('floor', data.floor || 'Ground floor');
   set('date', data.date || todayISO());
   set('residentName', data.residentName || '');
   set('contact', data.contact || '');
@@ -1470,16 +1478,12 @@ function populateReport(data) {
   set('urgent', data.urgent || 'No');
   set('scope', data.scope || 'Whole flat');
   set('recentWork', data.recentWork || 'No');
-  set('tankType', data.tankType || 'Unknown'); set('showerPump', data.showerPump || 'No'); set('towelRail', data.towelRail || 'No');
+  set('tankType', data.tankType || 'Unknown'); set('showerPump', data.showerPump || 'No'); set('towelRail', data.towelRail || 'No'); set('partyWallPipes', data.partyWallPipes || 'Pipes drop from ceiling / standard — all rooms behave the same');
 
-  set('hwBath', data.hwBath || 'Yes');
-  set('hwBasin', data.hwBasin || 'Yes');
-  set('hwKitchen', data.hwKitchen || 'Yes');
+  set('hwTap', data.hwTap || data.hwBath || 'Yes');
   set('hwRunsOut', data.hwRunsOut || 'No');
   set('hwTemp', data.hwTemp || 'Normal');
-  set('hwTempBath', data.hwTempBath || '');
-  set('hwTempBasin', data.hwTempBasin || '');
-  set('hwTempKitchen', data.hwTempKitchen || '');
+  set('hwTempC', data.hwTempC || data.hwTempBath || '');
   set('hwOverflow', data.hwOverflow || 'No');
   set('hwNoise', data.hwNoise || 'No'); set('tankInsulation', data.tankInsulation || 'Unknown'); set('immersionHeater', data.immersionHeater || 'Unknown'); set('trvGroupBuy', data.trvGroupBuy || 'Yes — keep me posted (no obligation)');
   set('hwNotes', data.hwNotes || '');
@@ -1507,6 +1511,7 @@ function buildSummary() {
   lines.push('Scope: ' + r.scope);
   lines.push('Recent work: ' + r.recentWork);
   lines.push('Tank type: ' + r.tankType); lines.push('Shower / booster pump: ' + r.showerPump); lines.push('Bathroom towel rail: ' + r.towelRail);
+  lines.push('Pipe entry & bathroom check: ' + r.partyWallPipes);
   lines.push('');
 
   lines.push('RADIATORS (' + r.radiators.length + '):');
@@ -1525,12 +1530,10 @@ function buildSummary() {
   lines.push('');
 
   lines.push('HOT WATER:');
-  lines.push('Bath hot: ' + r.hwBath);
-  lines.push('Basin hot: ' + r.hwBasin);
-  lines.push('Kitchen hot: ' + r.hwKitchen);
+  lines.push('Hot water at tap: ' + r.hwTap);
   lines.push('Runs out quickly: ' + r.hwRunsOut);
   lines.push('Temperature feel: ' + r.hwTemp);
-  lines.push('Temperature readings — Bath: ' + (r.hwTempBath || '—') + '°C; Basin: ' + (r.hwTempBasin || '—') + '°C; Kitchen: ' + (r.hwTempKitchen || '—') + '°C');
+  lines.push('Hot water temperature: ' + (r.hwTempC ? r.hwTempC + '°C' : '—'));
   lines.push('Overflow outside: ' + r.hwOverflow);
   lines.push('Noise: ' + r.hwNoise); lines.push('Tank insulation: ' + r.tankInsulation); lines.push('Immersion heater: ' + r.immersionHeater); lines.push('TRV group-buy interest: ' + r.trvGroupBuy);
   if (r.hwNotes) lines.push('Hot water notes: ' + r.hwNotes);
@@ -1612,19 +1615,19 @@ function csvEscape(v) {
 function downloadCSV() {
   const r = collectReport();
   const header = [
-    'Flat','Date','Resident','Contact','Urgent','Scope','RecentWork','TankType','ShowerPump','TowelRail',
+    'Flat','Floor','Date','Resident','Contact','Urgent','Scope','RecentWork','TankType','ShowerPump','TowelRail','PartyWallPipes',
     'Room','Side','ValveA','ValveB','TRVSetting','TRVMoves','HeatPattern','RadNotes',
-    'HotWaterBath','HotWaterBasin','HotWaterKitchen','RunsOutQuickly','HotWaterTempFeel',
-    'TempBathC','TempBasinC','TempKitchenC','OverflowOutside','HotWaterNoise','TankInsulation','ImmersionHeater','TRVGroupBuy','HotWaterNotes',
+    'HotWaterAtTap','RunsOutQuickly','HotWaterTempFeel',
+    'HotWaterTempC','OverflowOutside','HotWaterNoise','TankInsulation','ImmersionHeater','TRVGroupBuy','HotWaterNotes',
     'SafeNoForce','SafeNoLockshield','SafeNoHotBleed','SafeUnderstand'
   ];
   const rows = [];
   const rads = r.radiators.length ? r.radiators : [{}];
   rads.forEach(rad => {
     rows.push([
-      r.flat, r.date, r.residentName, r.contact, r.urgent, r.scope, r.recentWork, r.tankType, r.showerPump, r.towelRail,
+      r.flat, r.floor, r.date, r.residentName, r.contact, r.urgent, r.scope, r.recentWork, r.tankType, r.showerPump, r.towelRail, r.partyWallPipes,
       rad.room || '', rad.side || '', rad.valveA || '', rad.valveB || '', rad.trvSetting || '', rad.trvMoves || '', rad.heat || '', rad.notes || '',
-      r.hwBath, r.hwBasin, r.hwKitchen, r.hwRunsOut, r.hwTemp, r.hwTempBath || '', r.hwTempBasin || '', r.hwTempKitchen || '',
+      r.hwTap, r.hwRunsOut, r.hwTemp, r.hwTempC || '',
       r.hwOverflow, r.hwNoise, r.tankInsulation, r.immersionHeater, r.trvGroupBuy, r.hwNotes,
       r.safeNoForce ? 'Yes' : 'No',
       r.safeNoLockshield ? 'Yes' : 'No',
