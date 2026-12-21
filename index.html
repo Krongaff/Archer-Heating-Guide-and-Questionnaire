@@ -619,6 +619,20 @@
 @media screen and (max-width: 700px) {
   .grid-2 { grid-auto-rows: 1fr; }
 }
+
+  /* Standalone card (used by the LOW PRESSURE box) */
+  .cover-card {
+    width: 100%;
+    box-sizing: border-box;
+    background: rgba(17, 24, 39, 0.92);
+    border: 1px solid #334155;
+    border-left: 4px solid var(--brass);
+    border-radius: 8px;
+    padding: 11px 14px;
+    font-size: 13px;
+    line-height: 1.45;
+    color: #e2e8f0;
+  }
 </style>
 </head>
 <body>
@@ -855,9 +869,9 @@
   </section>
 
   <div class="alert alert-warn" style="margin: 18px 0;">
-    <strong>Before checking your radiators — two quick safety rules:</strong>
+    <strong>Two quick safety rules — before checking radiators and hot water:</strong>
     <br><strong>1.</strong> Please don’t force valves that won’t budge (a forced valve becomes a replaced valve).
-    <br><strong>2.</strong> If there’s a leak, a smell of gas, or a vulnerable resident with no heat or hot water, call your normal emergency repair line or <strong>[EMERGENCY_PHONE_NUMBER]</strong> now (for a smell of gas, call the National Gas Emergency Service on <strong>0800 111 999</strong>).
+    <br><strong>2.</strong> If there’s a leak, a smell of gas, or a vulnerable resident with no heat or hot water, call your normal emergency repair line or <strong>0207 6046224</strong> now (for a smell of gas, call the National Gas Emergency Service on <strong>0800 111 999</strong>).
   </div>
 
 <!-- ===================== CENTRAL HEATING PROBLEMS ===================== -->
@@ -871,7 +885,7 @@
            alt="Example: a whole radiator with symptom callout labels"
            style="width: 100%; height: auto; display: block;"
            onerror="this.parentElement.parentElement.classList.add('missing')">
-      <svg viewBox="0 0 720 420" preserveAspectRatio="none" xmlns="http://w3.org"
+      <svg viewBox="0 0 720 420" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"
            style="position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none;">
         <!-- Top left: Cold at the top -->
         <line x1="230" y1="90" x2="275" y2="118" stroke="#38bdf8" stroke-width="2.5" stroke-dasharray="4 3"/>
@@ -1007,7 +1021,7 @@
   <div>The pressure at the taps or shower is purely determined by the difference in height between</div>
   <div>the tap and the water level near the top of these two tanks. In your bathroom basin the pressure</div>
   <div>is only <strong>1/10 of the mains pressure</strong> at the cold kitchen tap (unless you have a pump, obviously).</div>
-  <div style="margin-top: 4px;"><em style="color: #fde68a;">Fun fact: if you stand on a chair in the shower (not recommended!), water can flow back INTO the tanks! — again, no pump of course...</em></div>
+  <div style="margin-top: 4px;"><em style="color: #fde68a;">Fun fact: the flow slows to a trickle as the tank level drops toward the height of your shower head — which is why a pump makes such a difference.</em></div>
 </div>
 
 <figure class="cupboard-figure">
@@ -1220,7 +1234,7 @@
         <legend>Hot water checks</legend>
         <div class="grid-3">
           <div class="field"><label for="hwTap">Hot water at your hot tap</label>
-            <select id="hwTap"><option>Yes</option><option>No</option><option>Partial / intermittent</option><option>Unknown</option></select>
+            <select id="hwTap"><option value="">— please choose —</option><option>Yes</option><option>No</option><option>Partial / intermittent</option><option>Unknown</option></select>
           </div>
           <div class="field"><label for="hwRunsOut">Runs out quickly?</label>
             <select id="hwRunsOut"><option>No</option><option>Yes — runs out quickly</option><option>Unknown</option></select>
@@ -1233,7 +1247,7 @@
           <div class="field"><label for="hwNoise">Noise from hot water?</label><select id="hwNoise"><option>No</option><option>Yes</option><option>Unknown</option></select></div>
           <div class="field"><label for="tankInsulation">Tank / cylinder insulation</label><select id="tankInsulation"><option>Original Elson casing intact</option><option>Modern cylinder with foam jacket</option><option>Loose red/yellow lagging jacket</option><option>Bare copper / uninsulated</option><option>Unknown</option></select></div>
           <div class="field"><label for="immersionHeater">Electric immersion heater</label><select id="immersionHeater"><option>Not fitted / disconnected</option><option>Fitted — never used</option><option>Fitted — used occasionally to boost hot water</option><option>Unknown</option></select></div>
-          <div class="field"><label for="trvGroupBuy">Interested in a discounted RMC group-buy to fit TRVs?</label><select id="trvGroupBuy"><option>Yes — keep me posted (no obligation)</option><option>No thanks — already have TRVs</option><option>Not interested at the moment</option></select></div>
+          <div class="field"><label for="trvGroupBuy">Interested in a discounted RMC group-buy to fit TRVs?</label><select id="trvGroupBuy"><option value="">— please choose —</option><option>Yes — keep me posted (no obligation)</option><option>No thanks — already have TRVs</option><option>Not interested at the moment</option></select></div>
         </div>
         <p class="hint" style="margin-top: 6px;">You only need to check one hot tap — if it’s a mixer tap, turn it all the way to the hot side first.</p>
 
@@ -1480,12 +1494,12 @@ function populateReport(data) {
   set('recentWork', data.recentWork || 'No');
   set('tankType', data.tankType || 'Unknown'); set('showerPump', data.showerPump || 'No'); set('towelRail', data.towelRail || 'No'); set('partyWallPipes', data.partyWallPipes || 'Pipes drop from ceiling / standard — all rooms behave the same');
 
-  set('hwTap', data.hwTap || data.hwBath || 'Yes');
+  set('hwTap', data.hwTap || data.hwBath || '');
   set('hwRunsOut', data.hwRunsOut || 'No');
   set('hwTemp', data.hwTemp || 'Normal');
   set('hwTempC', data.hwTempC || data.hwTempBath || '');
   set('hwOverflow', data.hwOverflow || 'No');
-  set('hwNoise', data.hwNoise || 'No'); set('tankInsulation', data.tankInsulation || 'Unknown'); set('immersionHeater', data.immersionHeater || 'Unknown'); set('trvGroupBuy', data.trvGroupBuy || 'Yes — keep me posted (no obligation)');
+  set('hwNoise', data.hwNoise || 'No'); set('tankInsulation', data.tankInsulation || 'Unknown'); set('immersionHeater', data.immersionHeater || 'Unknown'); set('trvGroupBuy', data.trvGroupBuy || '');
   set('hwNotes', data.hwNotes || '');
 
   $('safeNoForce').checked = !!data.safeNoForce;
@@ -1530,12 +1544,12 @@ function buildSummary() {
   lines.push('');
 
   lines.push('HOT WATER:');
-  lines.push('Hot water at tap: ' + r.hwTap);
+  lines.push('Hot water at tap: ' + (r.hwTap || 'not answered'));
   lines.push('Runs out quickly: ' + r.hwRunsOut);
   lines.push('Temperature feel: ' + r.hwTemp);
   lines.push('Hot water temperature: ' + (r.hwTempC ? r.hwTempC + '°C' : '—'));
   lines.push('Overflow outside: ' + r.hwOverflow);
-  lines.push('Noise: ' + r.hwNoise); lines.push('Tank insulation: ' + r.tankInsulation); lines.push('Immersion heater: ' + r.immersionHeater); lines.push('TRV group-buy interest: ' + r.trvGroupBuy);
+  lines.push('Noise: ' + r.hwNoise); lines.push('Tank insulation: ' + r.tankInsulation); lines.push('Immersion heater: ' + r.immersionHeater); lines.push('TRV group-buy interest: ' + (r.trvGroupBuy || 'not answered'));
   if (r.hwNotes) lines.push('Hot water notes: ' + r.hwNotes);
   lines.push('');
 
@@ -1753,7 +1767,7 @@ function emailReport() {
     idx = (idx + 1) % urls.length;
     document.documentElement.style.setProperty('--tartan', urls[idx]);
 
-    if (clicks >= 5) {
+    if (clicks >= 4) {
       done = true;
       hint.textContent = 'Opening the story…';
       btn.disabled = true;
@@ -1763,9 +1777,9 @@ function emailReport() {
 
     const num = idx + 1;
     const name = tartans[idx].name;
-    if (clicks < 4) {
+    if (clicks < 3) {
       hint.textContent = 'Tartan ' + num + ' of 4 — ' + name;
-    } else if (clicks === 4) {
+    } else if (clicks === 3) {
       hint.textContent = 'Tartan ' + num + ' of 4 — one more click opens the story';
     }
   });
