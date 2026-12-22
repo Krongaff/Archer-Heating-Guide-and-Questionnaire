@@ -633,6 +633,13 @@
     line-height: 1.45;
     color: #e2e8f0;
   }
+
+  /* Soft crossfade when the crest dial changes tartan */
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 700ms;
+    animation-timing-function: ease-in-out;
+  }
 </style>
 </head>
 <body>
@@ -1765,7 +1772,12 @@ function emailReport() {
     if (done) return;
     clicks++;
     idx = (idx + 1) % urls.length;
-    document.documentElement.style.setProperty('--tartan', urls[idx]);
+    const applyTartan = function(){ document.documentElement.style.setProperty('--tartan', urls[idx]); };
+    if (document.startViewTransition && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.startViewTransition(applyTartan);
+    } else {
+      applyTartan();
+    }
 
     if (clicks >= 4) {
       done = true;
